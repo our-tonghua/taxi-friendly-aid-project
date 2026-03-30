@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taxi Friendly Aid</string>
+
+    <!-- Shown instead of the app when the build has no usable backend settings -->
+    <string name="backend_not_configured_title">This build isn\'t connected to the service</string>
+    <string name="backend_status_not_configured">Set SUPABASE_URL and SUPABASE_ANON_KEY in android/local.properties and rebuild.</string>
+    <string name="backend_status_invalid_url">SUPABASE_URL is not a valid https address.</string>
+    <string name="backend_status_secret_key">SUPABASE_ANON_KEY contains a secret key. Only the public anon key may be built into the app. Replace it and rotate the exposed key.</string>
+
+    <!-- Signed-in home -->
+    <string name="home_greeting">Hi, %1$s</string>
+    <string name="home_passenger_message">Your account is ready. Booking rides arrives in a later update.</string>
+    <string name="home_driver_message">Before you can take rides, add your license, vehicle and documents for review.</string>
+    <string name="home_profile">Profile</string>
+    <string name="home_retry">Try again</string>
+</resources>

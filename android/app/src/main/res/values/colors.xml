@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Used only before Compose draws its first frame and by the launcher icon.
+         They mirror the background and primary roles in core/designsystem. -->
+    <color name="window_background">#F4FBF8</color>
+    <color name="launcher_background">#006A63</color>
+</resources>
