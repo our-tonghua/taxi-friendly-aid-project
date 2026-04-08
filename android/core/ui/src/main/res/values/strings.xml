@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_ui_back">Back</string>
+
+    <!-- Errors -->
+    <string name="core_ui_error_network">Can\'t reach the service. Check your connection and try again.</string>
+    <string name="core_ui_error_session_expired">Your session has ended. Sign in again.</string>
+    <string name="core_ui_error_forbidden">Your account isn\'t allowed to do that.</string>
+    <string name="core_ui_error_not_found">That couldn\'t be found. It may have been removed.</string>
+    <string name="core_ui_error_not_configured">This build isn\'t connected to a service.</string>
+    <string name="core_ui_error_generic">Something went wrong. Try again in a moment.</string>
+    <string name="core_ui_error_invalid_input">Some details weren\'t accepted. Check them and try again.</string>
+    <string name="core_ui_error_invalid_credentials">That email and password don\'t match.</string>
+    <string name="core_ui_error_email_not_confirmed">Confirm your email address first.</string>
+    <string name="core_ui_error_weak_password">Choose a stronger password.</string>
+    <string name="core_ui_error_same_password">Choose a password you haven\'t used for this account.</string>
+    <string name="core_ui_error_code_expired">That code is wrong or has expired. Request a new one.</string>
+    <string name="core_ui_error_rate_limited">Too many attempts. Wait a minute and try again.</string>
+    <string name="core_ui_error_invalid_email">That email address isn\'t accepted.</string>
+    <string name="core_ui_error_signup_disabled">New accounts can\'t be created right now.</string>
+    <string name="core_ui_error_account_not_active">This account is suspended. Contact support.</string>
+    <string name="core_ui_error_already_exists">That is already registered.</string>
+    <string name="core_ui_error_file_too_large">Files can be up to 10 MB.</string>
+    <string name="core_ui_error_unsupported_file_type">Choose a JPEG, PNG, WebP or PDF file.</string>
+    <string name="core_ui_error_not_a_driver">This account isn\'t set up for driving.</string>
+
+    <!-- Field validation -->
+    <string name="core_ui_field_required">Required</string>
+    <string name="core_ui_field_invalid">Check this value</string>
+    <string name="core_ui_field_too_short">Too short</string>
+    <string name="core_ui_field_too_long">Too long</string>
+    <string name="core_ui_field_mismatch">Doesn\'t match</string>
+    <string name="core_ui_field_not_in_future">Must be a date after today</string>
+    <string name="core_ui_field_out_of_range">Outside the allowed range</string>
+</resources>
