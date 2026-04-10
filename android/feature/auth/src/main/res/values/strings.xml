@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_auth_app_name">Taxi Friendly Aid</string>
+    <string name="feature_auth_welcome_tagline">Rides you can rely on.</string>
+
+    <string name="feature_auth_sign_in">Sign in</string>
+    <string name="feature_auth_email">Email</string>
+    <string name="feature_auth_email_invalid">Enter an email address like name@example.com</string>
+    <string name="feature_auth_password">Password</string>
+    <string name="feature_auth_forgot_password">Forgot password?</string>
+    <string name="feature_auth_enter_verification_code">Enter verification code</string>
+    <string name="feature_auth_create_account">Create account</string>
+    <string name="feature_auth_no_account">New here? Create an account</string>
+    <string name="feature_auth_have_account">Already have an account? Sign in</string>
+    <string name="feature_auth_account_type_label">How will you use the app?</string>
+    <string name="feature_auth_account_type_passenger">Ride</string>
+    <string name="feature_auth_account_type_passenger_description">Book taxis and follow your trips.</string>
+    <string name="feature_auth_account_type_driver">Drive</string>
+    <string name="feature_auth_account_type_driver_description">Take ride requests after we check your license, vehicle and documents.</string>
+    <string name="feature_auth_full_name">Full name</string>
+    <string name="feature_auth_password_rule">Use at least %1$d characters</string>
+    <string name="feature_auth_password_too_long">Use a shorter password</string>
+    <string name="feature_auth_password_confirmation">Confirm password</string>
+    <string name="feature_auth_password_mismatch">The passwords don\'t match</string>
+    <string name="feature_auth_email_verified">Your email address is confirmed. Sign in to continue.</string>
+
+    <string name="feature_auth_verify_email_title">Confirm your email</string>
+    <string name="feature_auth_verify_email_message">Enter the code we emailed to %1$s.</string>
+    <string name="feature_auth_code">Code</string>
+    <string name="feature_auth_code_supporting">Can\'t find it? Check your spam folder.</string>
+    <string name="feature_auth_code_invalid">Enter every digit of the code</string>
+    <string name="feature_auth_verify">Verify</string>
+    <string name="feature_auth_resend_code">Send a new code</string>
+    <string name="feature_auth_resend_code_in">Send a new code in %1$s</string>
+    <string name="feature_auth_code_resent">We sent a new code. Use the newest one.</string>
+
+    <string name="feature_auth_forgot_password_title">Reset your password</string>
+    <string name="feature_auth_forgot_password_message">Enter the email address you signed up with. We\'ll email you a code for choosing a new password.</string>
+    <string name="feature_auth_send_code">Send code</string>
+    <string name="feature_auth_reset_code_message">If %1$s belongs to an account, we emailed it a code. Enter it to choose a new password.</string>
+    <string name="feature_auth_set_password_title">Choose a new password</string>
+    <string name="feature_auth_set_password_message">Choose a new password for %1$s.</string>
+    <string name="feature_auth_new_password">New password</string>
+    <string name="feature_auth_save_password">Save password</string>
+    <string name="feature_auth_cancel_reset">Cancel and sign out</string>
+
+    <string name="feature_auth_continue_with_google">Continue with Google</string>
+    <string name="feature_auth_google_no_account">There\'s no Google account on this device. Add one in Settings, or use your email.</string>
+    <string name="feature_auth_google_failed">Google sign-in didn\'t work. Try again, or use your email.</string>
+</resources>
