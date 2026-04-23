@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_profile_title">Profile</string>
+    <string name="feature_profile_retry">Try again</string>
+    <string name="feature_profile_no_phone">No phone number</string>
+    <string name="feature_profile_role_passenger">Passenger</string>
+    <string name="feature_profile_role_driver">Driver</string>
+    <string name="feature_profile_role_support">Support</string>
+    <string name="feature_profile_role_admin">Administrator</string>
+
+    <string name="feature_profile_appearance">Appearance</string>
+    <string name="feature_profile_theme_system">Use device setting</string>
+    <string name="feature_profile_theme_light">Light</string>
+    <string name="feature_profile_theme_dark">Dark</string>
+
+    <string name="feature_profile_sign_out">Sign out</string>
+
+    <string name="feature_profile_edit_title">Edit details</string>
+    <string name="feature_profile_full_name">Full name</string>
+    <string name="feature_profile_phone">Phone number (optional)</string>
+    <string name="feature_profile_phone_hint">Include the country code, for example +44 7700 900123</string>
+    <string name="feature_profile_phone_invalid">Enter the number with its country code, starting with +</string>
+    <string name="feature_profile_save">Save</string>
+
+    <string name="feature_profile_driving">Driving</string>
+    <string name="feature_profile_driver_title">Driver verification</string>
+    <string name="feature_profile_become_driver">Become a driver</string>
+    <string name="feature_profile_become_driver_description">Want to drive? Add your license, vehicle and documents. You can take rides once we approve them, and you can still book rides yourself.</string>
+    <string name="feature_profile_driver_status_draft">Complete each step, then send your details for review. You can take rides once they are approved.</string>
+    <string name="feature_profile_driver_status_pending">We\'re reviewing your details. Nothing can be changed until the review is finished.</string>
+    <string name="feature_profile_driver_status_approved">You\'re approved to drive. Keep your documents up to date.</string>
+    <string name="feature_profile_driver_status_rejected">Some details need changes. Fix the marked steps and send them again.</string>
+    <string name="feature_profile_driver_status_rejected_note">Some details need changes: %1$s</string>
+    <string name="feature_profile_driver_status_suspended">Your driver account is suspended. Contact support to find out why.</string>
+    <string name="feature_profile_driver_unknown_requirement">Another requirement (%1$s) needs this app to be updated.</string>
+    <string name="feature_profile_driver_step_name_phone">Name and phone number</string>
+    <string name="feature_profile_driver_step_license">Driver\'s license</string>
+    <string name="feature_profile_driver_step_vehicle">Vehicle</string>
+    <string name="feature_profile_driver_state_to_do">To do</string>
+    <string name="feature_profile_driver_state_done">Done</string>
+    <string name="feature_profile_driver_state_in_review">Uploaded, waiting for review</string>
+    <string name="feature_profile_driver_state_approved">Approved</string>
+    <string name="feature_profile_driver_state_rejected">Not accepted. Upload it again.</string>
+    <string name="feature_profile_driver_state_rejected_note">Not accepted: %1$s</string>
+    <string name="feature_profile_document_driving_license">Photo of your driver\'s license</string>
+    <string name="feature_profile_document_vehicle_registration">Vehicle registration</string>
+    <string name="feature_profile_document_insurance">Insurance certificate</string>
+    <string name="feature_profile_document_identity">Proof of identity</string>
+    <string name="feature_profile_document_profile_photo">Profile photo</string>
+
+    <string name="feature_profile_license_change_review">You\'re approved to drive. Changing the license details sends your account back for review, and you can\'t take rides until it is approved again.</string>
+    <string name="feature_profile_license_number">License number</string>
+    <string name="feature_profile_license_number_invalid">Use 4 to 30 letters, digits or dashes, as printed on the license</string>
+    <string name="feature_profile_license_country">Issuing country</string>
+    <string name="feature_profile_license_country_hint">Two-letter country code, for example GB or US</string>
+    <string name="feature_profile_license_expires_on">Expiry date</string>
+    <string name="feature_profile_license_expired">This license has expired. Enter a license that is still valid.</string>
+    <string name="feature_profile_date_too_far">Check the date; it is too far in the future</string>
+    <string name="feature_profile_choose_date">Choose a date</string>
+    <string name="feature_profile_ok">OK</string>
+    <string name="feature_profile_cancel">Cancel</string>
+
+    <string name="feature_profile_vehicle_change_review">You\'re approved to drive. Changing the vehicle sends your account back for review, and you can\'t take rides until it is approved again.</string>
+    <string name="feature_profile_vehicle_registration">Registration (license plate)</string>
+    <string name="feature_profile_vehicle_registration_invalid">Use 2 to 12 letters and digits, as on the plate</string>
+    <string name="feature_profile_vehicle_make">Make</string>
+    <string name="feature_profile_vehicle_model">Model</string>
+    <string name="feature_profile_vehicle_color">Color</string>
+    <string name="feature_profile_vehicle_year">Model year (optional)</string>
+    <string name="feature_profile_vehicle_year_invalid">Enter a year from %1$d to next year</string>
+    <string name="feature_profile_vehicle_vin">VIN (optional)</string>
+    <string name="feature_profile_vehicle_vin_invalid">A VIN has 11 to 17 letters and digits, without I, O or Q</string>
+    <string name="feature_profile_vehicle_seats">Passenger seats</string>
+    <string name="feature_profile_vehicle_seats_hint">Seats available to passengers, not counting the driver</string>
+    <string name="feature_profile_vehicle_seats_invalid">Enter a number from %1$d to %2$d</string>
+    <string name="feature_profile_vehicle_category">Category</string>
+    <string name="feature_profile_vehicle_category_standard">Standard</string>
+    <string name="feature_profile_vehicle_category_standard_description">Everyday rides</string>
+    <string name="feature_profile_vehicle_category_comfort">Comfort</string>
+    <string name="feature_profile_vehicle_category_comfort_description">Roomier, more comfortable rides</string>
+    <string name="feature_profile_vehicle_category_xl">XL</string>
+    <string name="feature_profile_vehicle_category_xl_description">More space for larger groups and luggage</string>
+
+    <string name="feature_profile_document_unknown">This document type needs a newer version of the app.</string>
+    <string name="feature_profile_document_instructions">Upload a clear photo or scan of your %1$s. All corners and text must be readable. JPEG, PNG, WebP or PDF, up to 10 MB. It is stored privately: only you and the staff who check drivers can open it.</string>
+    <string name="feature_profile_document_read_failed">That file couldn\'t be opened. Choose it again, or pick another copy.</string>
+    <string name="feature_profile_document_choose_first">Choose a file first.</string>
+    <string name="feature_profile_document_selected">Selected: %1$s (%2$s)</string>
+    <string name="feature_profile_document_choose">Choose file</string>
+    <string name="feature_profile_document_choose_other">Choose a different file</string>
+    <string name="feature_profile_document_expires_on">Expiry date, if the document has one</string>
+    <string name="feature_profile_document_expired">This date has passed. Upload a document that is still valid.</string>
+    <string name="feature_profile_document_upload">Upload</string>
+
+    <string name="feature_profile_driver_submit">Send for review</string>
+    <string name="feature_profile_driver_submit_hint">Finish every step above to send your details for review.</string>
+    <string name="feature_profile_driver_submit_incomplete">Something is still missing. Check the steps above and try again.</string>
+    <string name="feature_profile_driver_submit_already">Your details have already been sent. The status above is up to date.</string>
+</resources>
