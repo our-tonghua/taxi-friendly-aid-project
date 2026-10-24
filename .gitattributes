@@ -9,3 +9,9 @@
 
 # Keep generated lockfiles out of code-review diffs.
 package-lock.json linguist-generated=true
+
+# Language detection
+*.kt linguist-language=Kotlin
+*.kts linguist-language=Kotlin
+*.sql linguist-detectable=true
+*.sample linguist-vendored=true
