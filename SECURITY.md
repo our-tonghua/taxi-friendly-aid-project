@@ -72,8 +72,13 @@ These are the operations that get extra scrutiny in review and dedicated tests.
 - No service-role key, payment secret or unrestricted Google key in the app.
   The Maps SDK key is restricted to the app's package name and signing
   certificate; Routes and Places web-service calls go through edge functions.
-- Session persistence is handled by the Supabase SDK. Moving the stored
-  session into Keystore-backed encrypted storage is a Phase 2 task.
+- The stored session (access and refresh tokens) is encrypted with
+  AES-256-GCM under a non-exportable Android Keystore key, in a private
+  preferences file, instead of the SDK's plain SharedPreferences default
+  (`core/network/.../session`). App backups are disabled, so the ciphertext
+  never leaves the device; if the key is lost, the stored value is deleted
+  and the person signs in again. This has unit tests with a fake cipher; the
+  Keystore path itself has not yet run on a device.
 - Location permission is requested in context, and collection stops when it is
   not needed (see [ARCHITECTURE.md](docs/ARCHITECTURE.md#34-location)).
 - Release builds are minified, and no HTTP body logging is installed.

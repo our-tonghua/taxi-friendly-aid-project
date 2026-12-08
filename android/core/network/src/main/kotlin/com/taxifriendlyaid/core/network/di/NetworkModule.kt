@@ -1,15 +1,21 @@
 package com.taxifriendlyaid.core.network.di
 
+import android.content.Context
 import com.taxifriendlyaid.core.common.coroutines.DispatcherProvider
 import com.taxifriendlyaid.core.network.BackendConfig
 import com.taxifriendlyaid.core.network.BackendHealthChecker
 import com.taxifriendlyaid.core.network.BuildConfig
+import com.taxifriendlyaid.core.network.session.EncryptedSessionManager
+import com.taxifriendlyaid.core.network.session.KeystoreSessionCipher
+import com.taxifriendlyaid.core.network.session.SharedPreferencesSessionStore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.SessionManager
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.storage.Storage
@@ -24,6 +30,12 @@ object NetworkModule {
         supabaseUrl = BuildConfig.SUPABASE_URL,
         supabaseAnonKey = BuildConfig.SUPABASE_ANON_KEY,
     )
+
+    /** Keeps the session's tokens encrypted with a Keystore key instead of in plain SharedPreferences. */
+    @Provides
+    @Singleton
+    fun provideSessionManager(@ApplicationContext context: Context, dispatchers: DispatcherProvider): SessionManager =
+        EncryptedSessionManager(SharedPreferencesSessionStore(context), KeystoreSessionCipher(), dispatchers)
 
     @Provides
     fun provideBackendHealthChecker(config: BackendConfig, dispatchers: DispatcherProvider): BackendHealthChecker =
@@ -40,13 +52,15 @@ object NetworkModule {
      */
     @Provides
     @Singleton
-    fun provideSupabaseClient(config: BackendConfig): SupabaseClient {
+    fun provideSupabaseClient(config: BackendConfig, encryptedSessionManager: SessionManager): SupabaseClient {
         check(config.isUsable) { "Backend is not configured: ${config.problem()}" }
         return createSupabaseClient(
             supabaseUrl = config.supabaseUrl.trim(),
             supabaseKey = config.supabaseAnonKey.trim(),
         ) {
-            install(Auth)
+            install(Auth) {
+                sessionManager = encryptedSessionManager
+            }
             install(Postgrest)
             install(Storage)
         }
