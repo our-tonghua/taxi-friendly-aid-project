@@ -17,3 +17,20 @@ had a versioned release yet.
   Material 3 design system with light, dark and system themes, persisted theme
   choice, backend configuration guard and connection check, application shell.
 - CI workflows for backend tests and the Android build.
+- Driver onboarding: profiles, vehicles, documents in a private bucket, staff
+  verification, re-verification when identifying details change.
+- Driver availability and location with server-enforced collection rules, and
+  an anonymous nearby-drivers query.
+- Notifications inbox and push outbox.
+- Wallet: double-entry ledger, fund reservation, idempotent payment-provider
+  events (top-up, refund, chargeback), audited manual adjustments.
+- Rewards: campaigns, idempotent grants, sign-up and daily check-in streak
+  rewards, ride and referral rewards, FIFO redemption and expiry.
+- Fares: configurable rules and surcharges, server-created estimates with a
+  full breakdown and honest route labels.
+- Bookings and dispatch: enforced state machine, immutable event log,
+  idempotent requests, ranked offers, atomic acceptance, decline cooldown,
+  expiry and re-dispatch.
+- Ride lifecycle: arrival check, start, completion with settlement,
+  cancellation fees, destination change, ride trail, receipts.
+- API and deployment documentation.

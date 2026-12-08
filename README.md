@@ -4,10 +4,13 @@ A taxi-booking and ride-hailing platform: an Android app for passengers and
 drivers, a Supabase (PostgreSQL) backend that owns every correctness-critical
 rule, and a web dashboard for administrators and support staff.
 
-> **Status:** early development. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for
-> what is implemented, what has actually been tested, and what is still pending.
-> Nothing here has been security-audited or load-tested; do not deploy it to
-> real users yet.
+> **Status:** early development. The backend core (accounts, driver
+> verification, wallet ledger, rewards, fares, dispatch, ride lifecycle) is
+> implemented and covered by integration tests. The Android app is a foundation
+> only and has not been built with Gradle yet; edge functions and the admin
+> dashboard do not exist. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what
+> has actually been tested. Nothing here has been security-audited or
+> load-tested; do not deploy it to real users.
 
 ## What it does
 

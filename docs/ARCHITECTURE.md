@@ -283,7 +283,7 @@ a fresh request from that passenger. Its duration is the
 | Driver goes unavailable | Their pending offers are closed without penalty |
 | Passenger cancels | Free while searching or inside the grace period; otherwise the cancellation fee is charged |
 | Network retry | Same `client_request_id` returns the same booking; re-accepting your own ride returns `accepted` |
-| Destination change | New server estimate; reservation adjusted in the same transaction or the change is refused |
+| Destination change | Allowed until the ride starts: new server estimate, reservation replaced in the same transaction or the change is refused |
 
 ## 6. Wallet and rewards
 
