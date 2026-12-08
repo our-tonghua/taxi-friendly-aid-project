@@ -90,7 +90,7 @@ on each other; they meet through navigation routes owned by `app`.
 | `core:designsystem` | Android library | Theme, colors, type, shapes, shared components | 1 |
 | `core:datastore` | Android library | User preferences (theme mode) | 1 |
 | `core:network` | Android library | Supabase client, configuration, connectivity check | 1 |
-| `core:model` | Kotlin/JVM | Domain models shared by features | 2 |
+| `core:model` | Kotlin/JVM | Domain models shared by features | 1 |
 | `core:database` | Android library | Room cache | 5 |
 | `core:location` | Android library | Fused location, permission state | 3 |
 | `core:ui` | Android library | Feature-agnostic composables built on the design system | 2 |
