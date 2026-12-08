@@ -85,19 +85,20 @@ on each other; they meet through navigation routes owned by `app`.
 
 | Module | Type | Responsibility | Phase |
 | --- | --- | --- | --- |
-| `app` | application | Entry point, Hilt graph, root navigation, role-based start destination | 1 |
+| `app` | application | Entry point, Hilt graph, session-based routing between the auth flow, password recovery and the signed-in graph | 1 |
 | `core:common` | Kotlin/JVM | `AppResult`, `AppError`, dispatcher provider, pure helpers | 1 |
 | `core:designsystem` | Android library | Theme, colors, type, shapes, shared components | 1 |
 | `core:datastore` | Android library | User preferences (theme mode) | 1 |
-| `core:network` | Android library | Supabase client, configuration, connectivity check | 1 |
+| `core:network` | Android library | Supabase client, configuration, Keystore-encrypted session storage, Supabase error mapping | 1 |
 | `core:model` | Kotlin/JVM | Domain models shared by features | 1 |
 | `core:domain` | Kotlin/JVM | Validation rules mirroring database constraints, repository contracts | 2 |
 | `core:database` | Android library | Room cache | 5 |
 | `core:location` | Android library | Fused location, permission state | 3 |
 | `core:ui` | Android library | Feature-agnostic composables built on the design system | 2 |
+| `core:data` | Android library | Supabase implementations of the repository contracts; the only module besides `core:network` that sees Supabase types | 2 |
 | `core:testing` | Android library | Repository fakes, test data and a main-dispatcher rule, used by unit tests only | 2 |
-| `feature:auth` | feature | Welcome, registration, login, recovery | 2 |
-| `feature:profile` | feature | Profile and settings, driver documents | 2 |
+| `feature:auth` | feature | Welcome, sign-in (email and Google), registration as passenger or driver, email confirmation and password reset by code | 2 |
+| `feature:profile` | feature | Profile, name and phone, theme, sign-out, becoming a driver, driver verification (license, vehicle, documents, submission) | 2 |
 | `feature:maps` | feature | Map, place search, route options | 3 |
 | `feature:booking` | feature | Fare estimate, request, tracking (passenger) | 4 |
 | `feature:dispatch` | feature | Incoming offers, accept/decline (driver) | 4 |

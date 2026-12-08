@@ -35,3 +35,27 @@ had a versioned release yet.
   cancellation fees, destination change, ride trail, receipts.
 - API and deployment documentation.
 - Manual "Run workflow" trigger for both CI workflows.
+- Android Phase 2, authentication and profiles:
+  - Sign-in with email and password or with Google (Credential Manager,
+    nonce-bound ID token).
+  - Registration as a passenger or a driver.
+  - Email confirmation and password reset with emailed codes, with a resend
+    countdown.
+  - Session-based routing: signed out, password recovery and signed in.
+  - Profile with name, phone, theme and sign-out.
+  - Becoming a driver.
+  - Driver verification checklist: license and vehicle forms, document upload
+    through the system file picker, and submitting for review.
+  - Repository fakes and 195 unit tests across the Android modules.
+- Supabase email templates that send codes instead of links, with code length,
+  expiry and resend interval in `supabase/config.toml`.
+
+### Changed
+
+- The Phase 1 start screen is replaced by the session-based routing; the
+  theme choice moved to the profile screen.
+
+### Security
+
+- The stored session is encrypted with AES-256-GCM under a non-exportable
+  Android Keystore key instead of plain SharedPreferences.
