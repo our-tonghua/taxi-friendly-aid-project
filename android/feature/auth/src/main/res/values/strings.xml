@@ -43,4 +43,8 @@
     <string name="feature_auth_new_password">New password</string>
     <string name="feature_auth_save_password">Save password</string>
     <string name="feature_auth_cancel_reset">Cancel and sign out</string>
+
+    <string name="feature_auth_continue_with_google">Continue with Google</string>
+    <string name="feature_auth_google_no_account">There\'s no Google account on this device. Add one in Settings, or use your email.</string>
+    <string name="feature_auth_google_failed">Google sign-in didn\'t work. Try again, or use your email.</string>
 </resources>

@@ -27,7 +27,14 @@ In the dashboard:
    create both if they are available, but enabling them first surfaces plan or
    permission problems early.
 2. **Authentication → Providers:** enable Email with *Confirm email* on, and
-   Google with the web client ID and secret.
+   Google with the web client ID and secret. In Google Cloud, create two OAuth
+   clients: a *Web application* client (its ID goes into Supabase and into the
+   app as `GOOGLE_WEB_CLIENT_ID`) and an *Android* client for the package
+   `com.taxifriendlyaid.app` with the SHA-1 of each signing certificate
+   (debug, upload, and Play app signing). Without the Android client the
+   account picker returns no token. Leave Supabase's nonce check on; the app
+   sends a nonce. The button is text-only until the official Google "G" mark
+   from Google's branding guidelines is added.
 3. **Authentication → URL configuration:** add the app's redirect
    `taxifriendlyaid://auth-callback`.
 4. **Authentication → Emails → SMTP settings:** connect a custom SMTP

@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.taxifriendlyaid.feature.auth.google.GoogleSignInSection
 import com.taxifriendlyaid.feature.auth.recovery.ForgotPasswordRoute
 import com.taxifriendlyaid.feature.auth.recovery.ResetCodeRoute
 import com.taxifriendlyaid.feature.auth.register.RegisterRoute
@@ -46,6 +47,7 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
             WelcomeScreen(
                 onSignIn = { navController.navigate(SignInDestination()) },
                 onCreateAccount = { navController.navigate(RegisterDestination) },
+                alternativeSignIn = { GoogleSignInSection() },
             )
         }
         composable<SignInDestination> {
@@ -57,6 +59,7 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
                     // Sign-in and registration link to each other; swap them rather than stacking.
                     navController.navigate(RegisterDestination) { popUpTo<WelcomeDestination>() }
                 },
+                alternativeSignIn = { GoogleSignInSection() },
             )
         }
         composable<RegisterDestination> {

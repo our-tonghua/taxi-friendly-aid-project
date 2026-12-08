@@ -35,6 +35,7 @@ fun SignInRoute(
     onForgotPassword: ((email: String) -> Unit)?,
     onVerifyEmail: ((email: String) -> Unit)?,
     onCreateAccount: (() -> Unit)?,
+    alternativeSignIn: @Composable () -> Unit = {},
     viewModel: SignInViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -47,6 +48,7 @@ fun SignInRoute(
         onForgotPassword = onForgotPassword?.let { forgot -> { forgot(uiState.email.trim()) } },
         onVerifyEmail = onVerifyEmail,
         onCreateAccount = onCreateAccount,
+        alternativeSignIn = alternativeSignIn,
     )
 }
 
@@ -61,6 +63,7 @@ fun SignInScreen(
     onVerifyEmail: ((email: String) -> Unit)?,
     onCreateAccount: (() -> Unit)?,
     modifier: Modifier = Modifier,
+    alternativeSignIn: @Composable () -> Unit = {},
 ) {
     TfaScreen(title = stringResource(R.string.feature_auth_sign_in), onBack = onBack, modifier = modifier) { padding ->
         FormColumn(contentPadding = padding) {
@@ -98,6 +101,7 @@ fun SignInScreen(
                 onClick = onSubmit,
                 loading = uiState.isSubmitting,
             )
+            alternativeSignIn()
             val unverifiedEmail = uiState.unverifiedEmail
             if (unverifiedEmail != null && onVerifyEmail != null) {
                 TfaOutlinedButton(

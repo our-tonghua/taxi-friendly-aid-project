@@ -30,7 +30,12 @@ import com.taxifriendlyaid.feature.auth.R
 
 /** The first screen a signed-out person sees. */
 @Composable
-fun WelcomeScreen(onSignIn: () -> Unit, onCreateAccount: (() -> Unit)?, modifier: Modifier = Modifier) {
+fun WelcomeScreen(
+    onSignIn: () -> Unit,
+    onCreateAccount: (() -> Unit)?,
+    modifier: Modifier = Modifier,
+    alternativeSignIn: @Composable () -> Unit = {},
+) {
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -60,6 +65,7 @@ fun WelcomeScreen(onSignIn: () -> Unit, onCreateAccount: (() -> Unit)?, modifier
             } else {
                 TfaButton(text = stringResource(R.string.feature_auth_sign_in), onClick = onSignIn)
             }
+            alternativeSignIn()
         }
     }
 }
