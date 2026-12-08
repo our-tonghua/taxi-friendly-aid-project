@@ -8,6 +8,7 @@ import com.taxifriendlyaid.feature.profile.driver.DriverOnboardingActions
 import com.taxifriendlyaid.feature.profile.driver.DriverOnboardingRoute
 import com.taxifriendlyaid.feature.profile.driver.LicenseRoute
 import com.taxifriendlyaid.feature.profile.driver.VehicleRoute
+import com.taxifriendlyaid.feature.profile.driver.document.DocumentUploadRoute
 import com.taxifriendlyaid.feature.profile.edit.EditProfileRoute
 import kotlinx.serialization.Serializable
 
@@ -25,6 +26,10 @@ internal data object LicenseDestination
 
 @Serializable
 internal data object VehicleDestination
+
+/** [type] is a document type's storage key, as the backend names it. */
+@Serializable
+internal data class DocumentUploadDestination(val type: String)
 
 fun NavController.navigateToProfile() = navigate(ProfileDestination) { launchSingleTop = true }
 
@@ -44,6 +49,7 @@ fun NavGraphBuilder.profileScreens(navController: NavController) {
                 onEditDetails = { navController.navigate(EditProfileDestination) { launchSingleTop = true } },
                 onEditLicense = { navController.navigate(LicenseDestination) { launchSingleTop = true } },
                 onEditVehicle = { navController.navigate(VehicleDestination) { launchSingleTop = true } },
+                onUploadDocument = { type -> navController.navigate(DocumentUploadDestination(type.storageKey)) },
             ),
         )
     }
@@ -52,6 +58,9 @@ fun NavGraphBuilder.profileScreens(navController: NavController) {
     }
     composable<VehicleDestination> {
         VehicleRoute(onDone = { navController.popBackStack() })
+    }
+    composable<DocumentUploadDestination> {
+        DocumentUploadRoute(onDone = { navController.popBackStack() })
     }
     composable<EditProfileDestination> {
         EditProfileRoute(onDone = { navController.popBackStack() })

@@ -80,4 +80,15 @@
     <string name="feature_profile_vehicle_category_comfort_description">Roomier, more comfortable rides</string>
     <string name="feature_profile_vehicle_category_xl">XL</string>
     <string name="feature_profile_vehicle_category_xl_description">More space for larger groups and luggage</string>
+
+    <string name="feature_profile_document_unknown">This document type needs a newer version of the app.</string>
+    <string name="feature_profile_document_instructions">Upload a clear photo or scan of your %1$s. All corners and text must be readable. JPEG, PNG, WebP or PDF, up to 10 MB. It is stored privately: only you and the staff who check drivers can open it.</string>
+    <string name="feature_profile_document_read_failed">That file couldn\'t be opened. Choose it again, or pick another copy.</string>
+    <string name="feature_profile_document_choose_first">Choose a file first.</string>
+    <string name="feature_profile_document_selected">Selected: %1$s (%2$s)</string>
+    <string name="feature_profile_document_choose">Choose file</string>
+    <string name="feature_profile_document_choose_other">Choose a different file</string>
+    <string name="feature_profile_document_expires_on">Expiry date, if the document has one</string>
+    <string name="feature_profile_document_expired">This date has passed. Upload a document that is still valid.</string>
+    <string name="feature_profile_document_upload">Upload</string>
 </resources>
