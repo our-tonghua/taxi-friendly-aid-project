@@ -21,4 +21,28 @@
     <string name="feature_profile_phone_hint">Include the country code, for example +44 7700 900123</string>
     <string name="feature_profile_phone_invalid">Enter the number with its country code, starting with +</string>
     <string name="feature_profile_save">Save</string>
+
+    <string name="feature_profile_driving">Driving</string>
+    <string name="feature_profile_driver_title">Driver verification</string>
+    <string name="feature_profile_driver_status_draft">Complete each step, then send your details for review. You can take rides once they are approved.</string>
+    <string name="feature_profile_driver_status_pending">We\'re reviewing your details. Nothing can be changed until the review is finished.</string>
+    <string name="feature_profile_driver_status_approved">You\'re approved to drive. Keep your documents up to date.</string>
+    <string name="feature_profile_driver_status_rejected">Some details need changes. Fix the marked steps and send them again.</string>
+    <string name="feature_profile_driver_status_rejected_note">Some details need changes: %1$s</string>
+    <string name="feature_profile_driver_status_suspended">Your driver account is suspended. Contact support to find out why.</string>
+    <string name="feature_profile_driver_unknown_requirement">Another requirement (%1$s) needs this app to be updated.</string>
+    <string name="feature_profile_driver_step_name_phone">Name and phone number</string>
+    <string name="feature_profile_driver_step_license">Driver\'s license</string>
+    <string name="feature_profile_driver_step_vehicle">Vehicle</string>
+    <string name="feature_profile_driver_state_to_do">To do</string>
+    <string name="feature_profile_driver_state_done">Done</string>
+    <string name="feature_profile_driver_state_in_review">Uploaded, waiting for review</string>
+    <string name="feature_profile_driver_state_approved">Approved</string>
+    <string name="feature_profile_driver_state_rejected">Not accepted. Upload it again.</string>
+    <string name="feature_profile_driver_state_rejected_note">Not accepted: %1$s</string>
+    <string name="feature_profile_document_driving_license">Photo of your driver\'s license</string>
+    <string name="feature_profile_document_vehicle_registration">Vehicle registration</string>
+    <string name="feature_profile_document_insurance">Insurance certificate</string>
+    <string name="feature_profile_document_identity">Proof of identity</string>
+    <string name="feature_profile_document_profile_photo">Profile photo</string>
 </resources>

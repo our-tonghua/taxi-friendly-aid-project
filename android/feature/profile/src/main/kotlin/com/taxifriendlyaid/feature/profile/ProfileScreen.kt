@@ -39,6 +39,7 @@ import com.taxifriendlyaid.core.ui.userMessage
 internal fun ProfileRoute(
     onBack: () -> Unit,
     onEditDetails: () -> Unit,
+    onOpenDriverOnboarding: () -> Unit,
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -46,6 +47,7 @@ internal fun ProfileRoute(
         uiState = uiState,
         onBack = onBack,
         onEditDetails = onEditDetails,
+        onOpenDriverOnboarding = onOpenDriverOnboarding,
         onRetry = viewModel::refresh,
         onThemeModeChange = viewModel::onThemeModeChange,
         onSignOut = viewModel::onSignOut,
@@ -57,6 +59,7 @@ internal fun ProfileScreen(
     uiState: ProfileUiState,
     onBack: () -> Unit,
     onEditDetails: () -> Unit,
+    onOpenDriverOnboarding: () -> Unit,
     onRetry: () -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     onSignOut: () -> Unit,
@@ -80,6 +83,14 @@ internal fun ProfileScreen(
             if (profile != null) {
                 AccountSection(profile)
                 TfaOutlinedButton(text = stringResource(R.string.feature_profile_edit_title), onClick = onEditDetails)
+                if (profile.isDriver) {
+                    HorizontalDivider()
+                    SectionTitle(stringResource(R.string.feature_profile_driving))
+                    TfaOutlinedButton(
+                        text = stringResource(R.string.feature_profile_driver_title),
+                        onClick = onOpenDriverOnboarding,
+                    )
+                }
             }
 
             HorizontalDivider()
@@ -179,6 +190,7 @@ private fun ProfileScreenPreview() {
             ),
             onBack = {},
             onEditDetails = {},
+            onOpenDriverOnboarding = {},
             onRetry = {},
             onThemeModeChange = {},
             onSignOut = {},

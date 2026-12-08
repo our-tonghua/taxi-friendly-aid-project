@@ -4,6 +4,8 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.taxifriendlyaid.feature.profile.ProfileRoute
+import com.taxifriendlyaid.feature.profile.driver.DriverOnboardingActions
+import com.taxifriendlyaid.feature.profile.driver.DriverOnboardingRoute
 import com.taxifriendlyaid.feature.profile.edit.EditProfileRoute
 import kotlinx.serialization.Serializable
 
@@ -13,6 +15,9 @@ data object ProfileDestination
 @Serializable
 internal data object EditProfileDestination
 
+@Serializable
+internal data object DriverOnboardingDestination
+
 fun NavController.navigateToProfile() = navigate(ProfileDestination) { launchSingleTop = true }
 
 /** The profile screens, added to the app's signed-in graph. */
@@ -21,6 +26,15 @@ fun NavGraphBuilder.profileScreens(navController: NavController) {
         ProfileRoute(
             onBack = { navController.popBackStack() },
             onEditDetails = { navController.navigate(EditProfileDestination) { launchSingleTop = true } },
+            onOpenDriverOnboarding = { navController.navigate(DriverOnboardingDestination) { launchSingleTop = true } },
+        )
+    }
+    composable<DriverOnboardingDestination> {
+        DriverOnboardingRoute(
+            onBack = { navController.popBackStack() },
+            actions = DriverOnboardingActions(
+                onEditDetails = { navController.navigate(EditProfileDestination) { launchSingleTop = true } },
+            ),
         )
     }
     composable<EditProfileDestination> {

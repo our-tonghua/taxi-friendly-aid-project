@@ -9,4 +9,5 @@ android {
 dependencies {
     // The theme choice is a device preference, not part of the account.
     implementation(project(":core:datastore"))
+    implementation(libs.androidx.compose.material.icons.core)
 }
