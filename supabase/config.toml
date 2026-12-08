@@ -41,3 +41,19 @@ enable_signup = true
 # reward functions additionally require a confirmed email.
 enable_confirmations = true
 double_confirm_changes = true
+# The app asks for the emailed code instead of following a link, so the
+# templates below show {{ .Token }}. The app accepts codes of 6 to 10 digits.
+otp_length = 8
+otp_expiry = 900
+# One email per address per minute. The app's resend countdown
+# (CodeEntryViewModel.RESEND_COOLDOWN_SECONDS) waits the same time.
+max_frequency = "1m"
+
+# Paths are relative to the project root, the parent of supabase/.
+[auth.email.template.confirmation]
+subject = "Confirm your email address"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "Reset your password"
+content_path = "./supabase/templates/recovery.html"

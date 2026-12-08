@@ -1,0 +1,10 @@
+<!-- Sent when someone asks to reset their password. The app asks for this code; there is no link to follow. -->
+<html>
+  <body style="font-family: Arial, Helvetica, sans-serif; color: #1b1b1f; line-height: 1.5;">
+    <h2>Reset your password</h2>
+    <p>Enter this code in the Taxi Friendly Aid app to choose a new password for {{ .Email }}:</p>
+    <p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; font-family: 'Courier New', monospace;">{{ .Token }}</p>
+    <p>The code expires in 15 minutes. If it has expired, ask the app for a new one.</p>
+    <p style="color: #5e5e66; font-size: 13px;">If you didn't ask to reset your password, ignore this email. Your password stays the same.</p>
+  </body>
+</html>

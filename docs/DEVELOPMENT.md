@@ -81,6 +81,11 @@ cd supabase/tests && npm ci
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npm test
 ```
 
+Sign-up and password-reset emails from the local stack are not delivered;
+they appear in the local mail catcher (port 54324 by default), where the
+8-digit code can be copied into the app. The templates are in
+`supabase/templates/` and are wired up in `supabase/config.toml`.
+
 The shim in `supabase/tests/shim/` is only for the Docker-free harness and must
 not be applied to a Supabase project. Running the suite against `supabase
 start` has not been done yet; the harness is the verified path so far.

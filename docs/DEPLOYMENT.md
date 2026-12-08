@@ -30,6 +30,19 @@ In the dashboard:
    Google with the web client ID and secret.
 3. **Authentication → URL configuration:** add the app's redirect
    `taxifriendlyaid://auth-callback`.
+4. **Authentication → Emails → SMTP settings:** connect a custom SMTP
+   provider before anyone outside the team signs up. Supabase's built-in
+   sender is for testing: it delivers only to members of the organization
+   that owns the project, at a low hourly rate.
+5. **Email codes:** the app confirms addresses and resets passwords with
+   emailed codes, so it cannot complete either flow with Supabase's default
+   templates, which contain only links. `supabase config push` applies the
+   `[auth.email]` settings from `supabase/config.toml`: 8-digit codes valid for
+   15 minutes, one email per address per minute, and the templates in
+   `supabase/templates/`. Review the diff it prints before confirming. To set
+   them by hand instead, paste the two templates into **Authentication →
+   Email Templates** (*Confirm signup* and *Reset password*) and set the code
+   length and expiry under the Email provider.
 
 ### Apply migrations
 
