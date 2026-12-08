@@ -27,6 +27,7 @@ rootProject.name = "taxi-friendly-aid"
 // module map and the phase in which each remaining module is introduced.
 include(":core:common")
 include(":core:model")
+include(":core:domain")
 include(":core:designsystem")
 include(":core:datastore")
 include(":core:network")
