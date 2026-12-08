@@ -4,6 +4,7 @@ import com.taxifriendlyaid.core.common.result.AppError
 import com.taxifriendlyaid.core.model.driver.DocumentStatus
 import com.taxifriendlyaid.core.model.driver.DriverDocument
 import com.taxifriendlyaid.core.model.driver.DriverDocumentType
+import com.taxifriendlyaid.core.model.driver.DriverVerificationStatus
 import com.taxifriendlyaid.core.model.driver.OnboardingRequirement
 import com.taxifriendlyaid.core.testing.FakeDriverOnboardingRepository
 import com.taxifriendlyaid.core.testing.MainDispatcherRule
@@ -11,7 +12,9 @@ import com.taxifriendlyaid.core.testing.testOnboarding
 import java.time.Instant
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -130,5 +133,65 @@ class DriverOnboardingViewModelTest {
         viewModel.refresh()
         assertNull(viewModel.uiState.value.error)
         assertEquals(repository.stored, viewModel.uiState.value.onboarding)
+    }
+
+    @Test
+    fun `a complete draft can be sent and then shows as under review`() {
+        val repository = FakeDriverOnboardingRepository(testOnboarding(missing = emptyList()))
+        val viewModel = DriverOnboardingViewModel(repository)
+        viewModel.refresh()
+        assertTrue(viewModel.uiState.value.showsSubmit)
+        assertTrue(viewModel.uiState.value.canSubmit)
+
+        viewModel.onSubmit()
+
+        assertEquals(1, repository.submissions)
+        assertEquals(DriverVerificationStatus.PENDING_REVIEW, viewModel.uiState.value.onboarding?.status)
+        assertFalse(viewModel.uiState.value.showsSubmit)
+        assertNull(viewModel.uiState.value.submitError)
+    }
+
+    @Test
+    fun `an incomplete draft cannot be sent`() {
+        val repository =
+            FakeDriverOnboardingRepository(testOnboarding(missing = listOf(OnboardingRequirement.ActiveVehicle)))
+        val viewModel = DriverOnboardingViewModel(repository)
+        viewModel.refresh()
+        assertTrue(viewModel.uiState.value.showsSubmit)
+        assertFalse(viewModel.uiState.value.canSubmit)
+
+        viewModel.onSubmit()
+
+        assertEquals(0, repository.submissions)
+    }
+
+    @Test
+    fun `a refused submission shows why and reloads the checklist`() {
+        val repository = FakeDriverOnboardingRepository(testOnboarding(missing = emptyList()))
+        val viewModel = DriverOnboardingViewModel(repository)
+        viewModel.refresh()
+        repository.submitError = AppError.Business("requirements_missing", "active_vehicle")
+        repository.stored = testOnboarding(missing = listOf(OnboardingRequirement.ActiveVehicle))
+
+        viewModel.onSubmit()
+
+        assertEquals(AppError.Business("requirements_missing", "active_vehicle"), viewModel.uiState.value.submitError)
+        assertEquals(
+            StepState.TO_DO,
+            viewModel.uiState.value.checklist.single {
+                it.step == ChecklistStep.Vehicle
+            }.state,
+        )
+    }
+
+    @Test
+    fun `submitting is offered again after a rejection`() {
+        val repository =
+            FakeDriverOnboardingRepository(
+                testOnboarding(status = DriverVerificationStatus.REJECTED, missing = emptyList()),
+            )
+        val viewModel = DriverOnboardingViewModel(repository)
+        viewModel.refresh()
+        assertTrue(viewModel.uiState.value.canSubmit)
     }
 }

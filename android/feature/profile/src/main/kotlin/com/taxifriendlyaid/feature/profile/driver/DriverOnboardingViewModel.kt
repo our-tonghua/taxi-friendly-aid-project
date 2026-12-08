@@ -18,8 +18,16 @@ data class DriverOnboardingUiState(
     val onboarding: DriverOnboarding? = null,
     val isLoading: Boolean = false,
     val error: AppError? = null,
+    val isSubmitting: Boolean = false,
+    val submitError: AppError? = null,
 ) {
     val checklist: List<ChecklistItem> get() = onboarding?.checklist().orEmpty()
+
+    /** Only drafts and rejected applications can be sent; the button shows for those. */
+    val showsSubmit: Boolean get() = onboarding?.status?.canSubmit == true
+
+    /** Everything is in place. The backend checks again when the application arrives. */
+    val canSubmit: Boolean get() = onboarding?.canSubmit == true && !isSubmitting
 }
 
 /**
@@ -39,6 +47,22 @@ class DriverOnboardingViewModel @Inject constructor(private val repository: Driv
                 is AppResult.Success -> state.update { it.copy(isLoading = false, onboarding = result.value) }
                 is AppResult.Failure -> state.update { it.copy(isLoading = false, error = result.error) }
             }
+        }
+    }
+
+    /**
+     * Sends the application to staff. The backend repeats every check, so if
+     * something changed in the meantime it refuses and the reloaded checklist
+     * shows what is missing.
+     */
+    fun onSubmit() {
+        val current = state.value
+        if (!current.canSubmit || current.isLoading) return
+        state.update { it.copy(isSubmitting = true, submitError = null) }
+        viewModelScope.launch {
+            val result = repository.submitForReview()
+            state.update { it.copy(isSubmitting = false, submitError = (result as? AppResult.Failure)?.error) }
+            refresh()
         }
     }
 }

@@ -91,4 +91,9 @@
     <string name="feature_profile_document_expires_on">Expiry date, if the document has one</string>
     <string name="feature_profile_document_expired">This date has passed. Upload a document that is still valid.</string>
     <string name="feature_profile_document_upload">Upload</string>
+
+    <string name="feature_profile_driver_submit">Send for review</string>
+    <string name="feature_profile_driver_submit_hint">Finish every step above to send your details for review.</string>
+    <string name="feature_profile_driver_submit_incomplete">Something is still missing. Check the steps above and try again.</string>
+    <string name="feature_profile_driver_submit_already">Your details have already been sent. The status above is up to date.</string>
 </resources>

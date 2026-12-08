@@ -32,6 +32,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.taxifriendlyaid.core.common.result.AppError
+import com.taxifriendlyaid.core.designsystem.component.TfaButton
 import com.taxifriendlyaid.core.designsystem.component.TfaOutlinedButton
 import com.taxifriendlyaid.core.designsystem.theme.TfaSpacing
 import com.taxifriendlyaid.core.designsystem.theme.TfaTheme
@@ -64,7 +66,13 @@ internal fun DriverOnboardingRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { viewModel.refresh() }
-    DriverOnboardingScreen(uiState = uiState, onBack = onBack, onRetry = viewModel::refresh, actions = actions)
+    DriverOnboardingScreen(
+        uiState = uiState,
+        onBack = onBack,
+        onRetry = viewModel::refresh,
+        actions = actions,
+        onSubmit = viewModel::onSubmit,
+    )
 }
 
 @Composable
@@ -74,6 +82,7 @@ internal fun DriverOnboardingScreen(
     onRetry: () -> Unit,
     actions: DriverOnboardingActions,
     modifier: Modifier = Modifier,
+    onSubmit: () -> Unit = {},
 ) {
     TfaScreen(
         title = stringResource(R.string.feature_profile_driver_title),
@@ -108,6 +117,34 @@ internal fun DriverOnboardingScreen(
             }
             onboarding.unknownRequirements.forEach { key ->
                 InfoBanner(message = stringResource(R.string.feature_profile_driver_unknown_requirement, key))
+            }
+            if (uiState.showsSubmit) {
+                uiState.submitError?.let { error ->
+                    ErrorBanner(
+                        message = when ((error as? AppError.Business)?.code) {
+                            "requirements_missing" -> stringResource(R.string.feature_profile_driver_submit_incomplete)
+
+                            "invalid_verification_status" -> stringResource(
+                                R.string.feature_profile_driver_submit_already,
+                            )
+
+                            else -> error.userMessage()
+                        },
+                    )
+                }
+                TfaButton(
+                    text = stringResource(R.string.feature_profile_driver_submit),
+                    onClick = onSubmit,
+                    enabled = uiState.canSubmit,
+                    loading = uiState.isSubmitting,
+                )
+                if (!onboarding.canSubmit) {
+                    Text(
+                        text = stringResource(R.string.feature_profile_driver_submit_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
     }
