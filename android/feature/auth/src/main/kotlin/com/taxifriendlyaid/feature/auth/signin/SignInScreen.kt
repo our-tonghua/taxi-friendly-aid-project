@@ -7,7 +7,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -66,6 +69,7 @@ fun SignInScreen(
                 value = uiState.email,
                 onValueChange = onEmailChange,
                 label = stringResource(R.string.feature_auth_email),
+                modifier = Modifier.semantics { contentType = ContentType.Username + ContentType.EmailAddress },
                 error = uiState.emailError?.let { emailErrorMessage(it) },
                 enabled = !uiState.isSubmitting,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, imeAction = ImeAction.Next),
@@ -74,6 +78,7 @@ fun SignInScreen(
                 value = uiState.password,
                 onValueChange = onPasswordChange,
                 label = stringResource(R.string.feature_auth_password),
+                modifier = Modifier.semantics { contentType = ContentType.Password },
                 error = uiState.passwordError?.userMessage(),
                 enabled = !uiState.isSubmitting,
                 imeAction = ImeAction.Done,
