@@ -82,12 +82,18 @@ hand in a dashboard.
 | `user_streaks` | Consecutive daily check-in counters |
 | `referral_codes`, `referrals` | Referral attribution; paid when the referred user completes a first ride |
 
+Wallet tables refer to a booking by id without a foreign key: the ledger is a
+general-purpose record, bookings are never deleted, and holds are created only
+by the booking functions.
+
 Reward balances themselves are `user_reward` wallet accounts, so reward
 movements appear in the same ledger as money. `reward_accounts` and
 `reward_transactions` from the brief's suggested list are therefore not
 separate tables.
 
 ### Feedback, support and content
+
+_Planned for Phase 8; these tables do not exist yet._
 
 | Table | Purpose |
 | --- | --- |
@@ -107,7 +113,7 @@ separate tables.
 | Offers | The offered driver | Functions only |
 | Wallet accounts, entries, holds | The account owner; staff with `payments.read` | Ledger functions only |
 | Audit logs | Staff with `audit.read` | Triggers and admin functions only |
-| FAQ, announcements | Any signed-in user (published rows) | Staff with `content.manage` |
+| Pricing, reward campaigns | Any signed-in user (active rows) | Staff with `pricing.manage` / `rewards.manage`, audited by trigger |
 
 Policies call `private.has_permission(uid, permission)`, a `SECURITY DEFINER`
 predicate, so they do not recurse into the tables they protect. `auth.uid()` is
@@ -116,6 +122,8 @@ wrapped as `(select auth.uid())` so it is evaluated once per statement.
 ## Integrity rules worth knowing
 
 - **One active booking per passenger and per driver:** partial unique indexes.
+- **One pending offer per driver, one offer per driver per booking:** unique
+  indexes on `booking_offers`.
 - **Legal transitions only:** trigger on `bookings.status`
   ([state machine](ARCHITECTURE.md#51-booking-state-machine)).
 - **Balanced ledger:** deferred constraint trigger on `wallet_ledger_entries`.
