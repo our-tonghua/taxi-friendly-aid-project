@@ -58,7 +58,12 @@ fun TfaTextField(
     )
 }
 
-/** A password input with a show/hide toggle. Visibility survives rotation but never leaves the screen. */
+/**
+ * A password input with a show/hide toggle. Visibility survives rotation but
+ * never leaves the screen. [onImeAction] runs when the keyboard's action key is
+ * pressed; without it the key does what [imeAction] normally does, so `Next`
+ * moves focus to the following field.
+ */
 @Composable
 fun TfaPasswordField(
     value: String,
@@ -69,7 +74,7 @@ fun TfaPasswordField(
     supportingText: String? = null,
     enabled: Boolean = true,
     imeAction: ImeAction = ImeAction.Done,
-    onImeAction: () -> Unit = {},
+    onImeAction: (() -> Unit)? = null,
 ) {
     var visible by rememberSaveable { mutableStateOf(false) }
     TfaTextField(
@@ -81,7 +86,9 @@ fun TfaPasswordField(
         supportingText = supportingText,
         enabled = enabled,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = imeAction),
-        keyboardActions = KeyboardActions(onDone = { onImeAction() }, onNext = { onImeAction() }),
+        keyboardActions = onImeAction?.let { action ->
+            KeyboardActions(onDone = { action() }, onGo = { action() }, onNext = { action() }, onSend = { action() })
+        } ?: KeyboardActions.Default,
         visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
         trailingContent = {
             val toggleLabel = if (visible) {
