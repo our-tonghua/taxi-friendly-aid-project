@@ -7,6 +7,7 @@ import com.taxifriendlyaid.core.common.result.AppResult
 import com.taxifriendlyaid.core.domain.driver.DriverOnboardingRepository
 import com.taxifriendlyaid.core.domain.validation.DriverRules
 import com.taxifriendlyaid.core.domain.validation.FieldError
+import com.taxifriendlyaid.core.model.driver.DriverVerificationStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Clock
 import java.time.LocalDate
@@ -23,6 +24,8 @@ data class LicenseUiState(
     val number: String = "",
     val country: String = "",
     val expiresOn: LocalDate? = null,
+    /** An approved driver who changes the license goes back to review; the form says so before saving. */
+    val changeRequiresReview: Boolean = false,
     val numberError: FieldError? = null,
     val countryError: FieldError? = null,
     val expiresOnError: FieldError? = null,
@@ -53,6 +56,7 @@ class LicenseViewModel @Inject constructor(
                     state.update {
                         it.copy(
                             isLoading = false,
+                            changeRequiresReview = result.value.status == DriverVerificationStatus.APPROVED,
                             number = license.number.orEmpty(),
                             country = license.country.orEmpty(),
                             expiresOn = license.expiresOn,

@@ -48,6 +48,7 @@
     <string name="feature_profile_document_identity">Proof of identity</string>
     <string name="feature_profile_document_profile_photo">Profile photo</string>
 
+    <string name="feature_profile_license_change_review">You\'re approved to drive. Changing the license details sends your account back for review, and you can\'t take rides until it is approved again.</string>
     <string name="feature_profile_license_number">License number</string>
     <string name="feature_profile_license_number_invalid">Use 4 to 30 letters, digits or dashes, as printed on the license</string>
     <string name="feature_profile_license_country">Issuing country</string>

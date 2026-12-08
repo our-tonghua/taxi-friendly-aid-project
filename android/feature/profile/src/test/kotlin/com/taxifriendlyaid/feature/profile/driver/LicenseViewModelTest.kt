@@ -3,6 +3,7 @@ package com.taxifriendlyaid.feature.profile.driver
 import com.taxifriendlyaid.core.common.result.AppError
 import com.taxifriendlyaid.core.domain.validation.FieldError
 import com.taxifriendlyaid.core.model.driver.DriverLicense
+import com.taxifriendlyaid.core.model.driver.DriverVerificationStatus
 import com.taxifriendlyaid.core.testing.FakeDriverOnboardingRepository
 import com.taxifriendlyaid.core.testing.MainDispatcherRule
 import com.taxifriendlyaid.core.testing.testOnboarding
@@ -108,5 +109,12 @@ class LicenseViewModelTest {
         viewModel.load()
 
         assertNull(viewModel.uiState.value.loadError)
+    }
+
+    @Test
+    fun `an approved driver is warned that changes go back to review`() {
+        assertFalse(viewModel().uiState.value.changeRequiresReview)
+        repository.stored = testOnboarding(status = DriverVerificationStatus.APPROVED)
+        assertTrue(viewModel().uiState.value.changeRequiresReview)
     }
 }

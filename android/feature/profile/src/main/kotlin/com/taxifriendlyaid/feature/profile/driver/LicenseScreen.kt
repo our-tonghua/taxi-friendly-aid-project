@@ -19,6 +19,7 @@ import com.taxifriendlyaid.core.designsystem.theme.TfaTheme
 import com.taxifriendlyaid.core.domain.validation.FieldError
 import com.taxifriendlyaid.core.ui.ErrorBanner
 import com.taxifriendlyaid.core.ui.FormColumn
+import com.taxifriendlyaid.core.ui.InfoBanner
 import com.taxifriendlyaid.core.ui.LoadingScreen
 import com.taxifriendlyaid.core.ui.TfaScreen
 import com.taxifriendlyaid.core.ui.userMessage
@@ -67,6 +68,9 @@ internal fun LicenseScreen(
                 ErrorBanner(message = error.userMessage())
                 TfaOutlinedButton(text = stringResource(R.string.feature_profile_retry), onClick = onRetry)
                 return@FormColumn
+            }
+            if (uiState.changeRequiresReview) {
+                InfoBanner(message = stringResource(R.string.feature_profile_license_change_review))
             }
             uiState.error?.let { ErrorBanner(message = it.userMessage()) }
             val editable = !uiState.isSaving
