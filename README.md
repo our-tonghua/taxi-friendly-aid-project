@@ -7,8 +7,8 @@ rule, and a web dashboard for administrators and support staff.
 > **Status:** early development. The backend core (accounts, driver
 > verification, wallet ledger, rewards, fares, dispatch, ride lifecycle) is
 > implemented and covered by integration tests. The Android app is a foundation
-> only and has not been built with Gradle yet; edge functions and the admin
-> dashboard do not exist. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what
+> only: it builds and passes its unit tests and lint in CI, but has no feature
+> screens yet. Edge functions and the admin dashboard do not exist. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what
 > has actually been tested. Nothing here has been security-audited or
 > load-tested; do not deploy it to real users.
 

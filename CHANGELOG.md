@@ -34,3 +34,4 @@ had a versioned release yet.
 - Ride lifecycle: arrival check, start, completion with settlement,
   cancellation fees, destination change, ride trail, receipts.
 - API and deployment documentation.
+- Manual "Run workflow" trigger for both CI workflows.

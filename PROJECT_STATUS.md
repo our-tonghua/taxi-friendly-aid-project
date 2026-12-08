@@ -4,7 +4,7 @@ _Last updated: 2026-12-08 (UTC)_
 
 ## Current milestone
 
-**Backend core complete and tested; Android at foundation stage.**
+**Backend core complete and tested; Android foundation builds in CI.**
 
 Phase 1 is done. The database side of Phases 2–7 (accounts, driver
 verification, location, fares, dispatch, ride lifecycle, wallet, rewards) is
@@ -16,7 +16,7 @@ end.
 
 | Phase | Database and business rules | Edge functions | Android |
 | --- | --- | --- | --- |
-| 1 Foundation | Done, tested | — | Written; **Gradle build not yet run** |
+| 1 Foundation | Done, tested | — | Done; build, unit tests and lint pass in CI |
 | 2 Authentication and profiles | Done, tested | — | Not started |
 | 3 Maps and location | Done, tested (availability, positions, nearby query) | `estimate-fare` not started | Not started |
 | 4 Booking and dispatch | Done, tested | `send-push` not started | Not started |
@@ -72,14 +72,13 @@ choice and backend connection status; guard against shipping a secret key.
 
 ## Known issues and limits
 
-- **Android build unverified.** No `./gradlew` task has run: Maven Central and
-  Google Maven were unreachable where this was written. See
-  [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#android).
+- **App never run on a device.** The Android project builds and passes its unit
+  tests and lint in CI, but nobody has launched it on a device or emulator, and
+  there are no instrumented or UI tests yet.
 - **Not run on Supabase.** Migrations and tests ran on PostgreSQL 16.16 +
   PostGIS 3.4 with a shim for Supabase's roles, `auth` and `storage` schemas.
   `supabase start`, a hosted project, Realtime delivery, Storage uploads and
   pg_cron scheduling have not been exercised.
-- **CI has never run.** The repository has not been pushed.
 - **No live integration.** No Supabase, Google, Firebase or payment-provider
   credentials were available, and the code that would call them does not exist.
 - **Destination change** is supported until the ride starts, not during it.
@@ -94,14 +93,19 @@ choice and backend connection status; guard against shipping a secret key.
 
 ## Test results
 
-Run on 2026-12-08 at the commit below, from a database rebuilt from zero.
+Run on 2026-12-08. The CI runs are on GitHub Actions at commit `8cebd7c`
+([Android](https://github.com/nashiddev/taxi-friendly-aid-app/actions/runs/48023111167),
+[Backend](https://github.com/nashiddev/taxi-friendly-aid-app/actions/runs/48023111165));
+every backend run starts from a database rebuilt from zero.
 
 | Suite | How it was run | Result |
 | --- | --- | --- |
-| Backend integration, 8 files (`supabase/tests`) | `scripts/db-local.sh test` | **161 passed, 0 failed** |
-| Pure-Kotlin unit tests (`core:common`, `core:model`, `core:network`) | Standalone Kotlin 2.0.21 compiler + JUnit 4, **not Gradle** | 27 passed, 0 failed |
-| ktlint 1.8.0 | `scripts/lint-kotlin.sh` | Clean |
-| Android Gradle build, Android lint, instrumented and UI tests | — | **Not run** |
+| Backend integration, 8 files (`supabase/tests`) | `scripts/db-local.sh test`, locally and in CI | **161 passed, 0 failed** in both |
+| Android unit tests (`core:common`, `core:model`, `core:network`) | `./gradlew test` in CI | Passed |
+| Android debug build | `./gradlew :app:assembleDebug` in CI | Passed |
+| Android lint | `./gradlew :app:lintDebug` in CI | Passed (no errors; warnings not reviewed) |
+| ktlint 1.8.0 | `scripts/lint-kotlin.sh`, locally and in CI | Clean |
+| Instrumented and UI tests | — | None written yet |
 | Edge function tests, admin dashboard tests | — | Nothing to test yet |
 
 What the backend suite demonstrates, each with a dedicated test:
@@ -122,15 +126,17 @@ in reservations) and confirming the test then fails.
 ## Latest commit
 
 The commit before this status update:
-`docs: align the database guide with what is implemented`. See `git log`.
+`ci: allow manual runs and pin the backend job to PostgreSQL 16`. See `git log`.
+
+Repository: `nashiddev/taxi-friendly-aid-app` on GitHub (private).
 
 ## Next recommended task
 
-1. On a machine with the Android SDK, run
-   `cd android && ./gradlew test :app:assembleDebug` and fix what the first
-   real build reports. Then push and confirm both CI workflows pass.
-2. Run the migrations and the test suite against `supabase start`.
-3. Build the `estimate-fare` and `payments-webhook` edge functions with tests
+1. Run the migrations and the test suite against `supabase start` or a
+   staging Supabase project.
+2. Build the `estimate-fare` and `payments-webhook` edge functions with tests
    against fakes; they unblock booking and top-ups from a device.
-4. Phase 2 on Android: `feature:auth` (welcome, registration, login,
-   recovery) against the implemented backend.
+3. Phase 2 on Android: `feature:auth` (welcome, registration, login,
+   recovery) against the implemented backend, with ViewModel tests.
+4. Configure detekt now that a real build runs, and review the Android lint
+   warnings.
