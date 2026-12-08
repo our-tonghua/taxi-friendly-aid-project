@@ -1,0 +1,43 @@
+# Supabase CLI configuration for local development (`supabase start`) and for
+# linking a hosted project. Secrets do not belong here; see .env.example.
+project_id = "taxi-friendly-aid"
+
+[api]
+enabled = true
+port = 54321
+# Only `public` is exposed. The `private` schema holds internal functions and
+# settings and must never be added to this list.
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 200
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[realtime]
+enabled = true
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"
+
+[auth]
+enabled = true
+site_url = "taxifriendlyaid://auth-callback"
+additional_redirect_urls = ["taxifriendlyaid://auth-callback"]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = true
+# Users must confirm their address before a session is issued. Booking and
+# reward functions additionally require a confirmed email.
+enable_confirmations = true
+double_confirm_changes = true
