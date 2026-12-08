@@ -26,3 +26,4 @@ rootProject.name = "taxi-friendly-aid"
 // Only modules with real content are listed. docs/ARCHITECTURE.md has the full
 // module map and the phase in which each remaining module is introduced.
 include(":core:common")
+include(":core:model")
