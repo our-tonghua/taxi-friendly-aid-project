@@ -230,3 +230,88 @@ export async function fundWallet(userId, amount) {
 export async function assertLedgerConsistent() {
   assert.deepEqual(await sql('select * from private.ledger_discrepancies()'), []);
 }
+
+// ── Fares and bookings ──────────────────────────────────────────────────────
+
+/**
+ * The pricing used by booking tests. A 5 km, 10 minute standard ride costs
+ * exactly 1000: 250 base + 500 distance + 200 time + 50 booking fee.
+ */
+export const FARE = {
+  base_fare: 250, per_km: 100, per_minute: 20, minimum_fare: 500, booking_fee: 50,
+  free_waiting_seconds: 180, waiting_per_minute: 30, cancellation_fee: 300, cancellation_grace_seconds: 120,
+};
+export const STANDARD_RIDE = { distance: 5000, duration: 600, fare: 1000, reserve: 1200, commission: 150 };
+
+/** Make sure the standard and comfort categories have the test pricing. Safe to call repeatedly. */
+export async function ensureFareRules() {
+  for (const category of ['standard', 'comfort']) {
+    await sql(
+      `insert into public.fare_rules
+         (vehicle_category, currency, base_fare, per_km, per_minute, minimum_fare, booking_fee,
+          free_waiting_seconds, waiting_per_minute, cancellation_fee, cancellation_grace_seconds)
+       select $1, 'USD', $2, $3, $4, $5, $6, $7, $8, $9, $10
+       where not exists (select 1 from public.fare_rules where vehicle_category = $1 and is_active)`,
+      [category, FARE.base_fare, FARE.per_km, FARE.per_minute, FARE.minimum_fare, FARE.booking_fee,
+        FARE.free_waiting_seconds, FARE.waiting_per_minute, FARE.cancellation_fee, FARE.cancellation_grace_seconds],
+    );
+  }
+}
+
+/** A passenger with a confirmed email and money in the wallet. */
+export async function createFundedPassenger(amount = 10_000) {
+  const id = await createUser({ name: 'Pat Passenger' });
+  if (amount > 0) await fundWallet(id, amount);
+  return id;
+}
+
+/**
+ * Price a trip the way the estimate-fare edge function does. Returns the
+ * stored estimates, one per route option.
+ */
+export async function createEstimates(passengerId, area, { category = 'standard', routes, dropoffMetres = 5000 } = {}) {
+  await ensureFareRules();
+  const pickup = { latitude: area.latitude, longitude: area.longitude, address: '1 Pickup Street' };
+  const dropoff = { ...area.north(dropoffMetres), address: '99 Dropoff Avenue' };
+  return asService((db) =>
+    db.query('select * from public.service_create_fare_estimates($1, $2, $3, $4, $5)', [
+      passengerId, category, JSON.stringify(pickup), JSON.stringify(dropoff),
+      JSON.stringify(routes ?? [{ distance_m: STANDARD_RIDE.distance, duration_s: STANDARD_RIDE.duration, traffic_aware: true }]),
+    ]),
+  );
+}
+
+export const createEstimate = async (passengerId, area, options) => (await createEstimates(passengerId, area, options))[0];
+
+/** Request a ride as the passenger. Returns the booking row. */
+export function requestRide(passengerId, estimateId, { proposedFare = null, useReward = true, clientRequestId = randomUUID() } = {}) {
+  return asUser(passengerId, (db) =>
+    db.one('select * from public.request_booking($1, $2, $3, $4)', [estimateId, clientRequestId, proposedFare, useReward]),
+  );
+}
+
+export const offersFor = (bookingId) =>
+  sql('select id, driver_id, status, round, distance_m from public.booking_offers where booking_id = $1 order by distance_m, offered_at', [bookingId]);
+
+export const acceptOffer = async (driverId, offerId) =>
+  (await asUser(driverId, (db) => db.one('select public.accept_booking_offer($1) as result', [offerId]))).result;
+
+export const booking = (bookingId) => one('select * from public.bookings where id = $1', [bookingId]);
+
+/**
+ * A booking that one driver has accepted: funded passenger, online driver at
+ * the pickup point, estimate, request, acceptance. Returns everything involved.
+ */
+export async function createAcceptedRide({ funds = 10_000, requestOptions = {} } = {}) {
+  const area = randomArea();
+  const passenger = await createFundedPassenger(funds);
+  const driver = await createOnlineDriver(area.north(100));
+  const estimate = await createEstimate(passenger, area);
+  const requested = await requestRide(passenger, estimate.id, requestOptions);
+  const [offer] = await offersFor(requested.id);
+  assert.equal(await acceptOffer(driver, offer.id), 'accepted');
+  return { area, passenger, driver, estimate, bookingId: requested.id, offerId: offer.id };
+}
+
+/** Run the periodic dispatch job, as pg_cron does in production. */
+export const dispatchTick = () => sql('select private.dispatch_tick()');
