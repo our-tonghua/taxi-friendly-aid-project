@@ -116,6 +116,10 @@ suit a browser.
 
 Shared build configuration lives in `android/build-logic` as convention plugins
 so that SDK levels, Kotlin options, Compose and Hilt setup are declared once.
+Feature modules apply `tfa.android.feature`, which adds Compose, Hilt,
+type-safe navigation and `core:ui`, plus `core:testing` for unit tests. A
+feature depends on core modules only, never on another feature; the app
+module connects features through navigation callbacks.
 
 ### 3.3 Networking choice
 

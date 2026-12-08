@@ -40,6 +40,10 @@ gradlePlugin {
             id = "tfa.android.hilt"
             implementationClass = "com.taxifriendlyaid.buildlogic.AndroidHiltConventionPlugin"
         }
+        register("androidFeature") {
+            id = "tfa.android.feature"
+            implementationClass = "com.taxifriendlyaid.buildlogic.AndroidFeatureConventionPlugin"
+        }
         register("jvmLibrary") {
             id = "tfa.jvm.library"
             implementationClass = "com.taxifriendlyaid.buildlogic.JvmLibraryConventionPlugin"
