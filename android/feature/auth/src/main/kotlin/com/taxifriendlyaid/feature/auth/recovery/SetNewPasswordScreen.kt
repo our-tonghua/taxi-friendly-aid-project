@@ -33,7 +33,7 @@ import com.taxifriendlyaid.feature.auth.R
  */
 @Composable
 fun SetNewPasswordRoute(
-    email: String,
+    email: String?,
     modifier: Modifier = Modifier,
     viewModel: SetNewPasswordViewModel = hiltViewModel(),
 ) {
@@ -52,7 +52,7 @@ fun SetNewPasswordRoute(
 
 @Composable
 internal fun SetNewPasswordScreen(
-    email: String,
+    email: String?,
     uiState: SetNewPasswordUiState,
     onPasswordChange: (String) -> Unit,
     onPasswordConfirmationChange: (String) -> Unit,
@@ -63,10 +63,12 @@ internal fun SetNewPasswordScreen(
     val editable = !uiState.isBusy
     TfaScreen(title = stringResource(R.string.feature_auth_set_password_title), modifier = modifier) { padding ->
         FormColumn(contentPadding = padding) {
-            Text(
-                text = stringResource(R.string.feature_auth_set_password_message, email),
-                style = MaterialTheme.typography.bodyLarge,
-            )
+            if (email != null) {
+                Text(
+                    text = stringResource(R.string.feature_auth_set_password_message, email),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
             uiState.error?.let { ErrorBanner(message = it.userMessage()) }
             TfaPasswordField(
                 value = uiState.password,

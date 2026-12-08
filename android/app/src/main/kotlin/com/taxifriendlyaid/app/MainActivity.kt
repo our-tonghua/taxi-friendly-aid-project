@@ -14,12 +14,17 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.taxifriendlyaid.app.navigation.TfaNavHost
+import com.taxifriendlyaid.app.ui.BackendNotConfiguredScreen
 import com.taxifriendlyaid.core.designsystem.theme.TfaTheme
 import com.taxifriendlyaid.core.designsystem.theme.isDarkTheme
 import com.taxifriendlyaid.core.model.ThemeMode
+import com.taxifriendlyaid.core.ui.LoadingScreen
+import com.taxifriendlyaid.feature.auth.navigation.AuthNavHost
+import com.taxifriendlyaid.feature.auth.recovery.SetNewPasswordRoute
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -48,7 +53,13 @@ class MainActivity : ComponentActivity() {
 
             TfaTheme(themeMode = themeMode) {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    TfaNavHost()
+                    when (val content = (uiState as? MainUiState.Ready)?.content) {
+                        null, AppContent.RestoringSession -> LoadingScreen()
+                        is AppContent.BackendNotConfigured -> BackendNotConfiguredScreen(problem = content.problem)
+                        AppContent.SignedOut -> AuthNavHost()
+                        is AppContent.PasswordRecovery -> SetNewPasswordRoute(email = content.email)
+                        is AppContent.SignedIn -> key(content.userId) { TfaNavHost() }
+                    }
                 }
             }
         }

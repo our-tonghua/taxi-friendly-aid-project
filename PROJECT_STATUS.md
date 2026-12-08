@@ -52,8 +52,10 @@ reference, deployment checklist, development and contribution guides.
 
 **Android:** multi-module project with convention plugins; `core:common`,
 `core:model`, `core:designsystem`, `core:datastore`, `core:network`, `app`;
-Material 3 theme with light, dark and system modes; start screen with theme
-choice and backend connection status; guard against shipping a secret key.
+Material 3 theme with light, dark and system modes; guard against shipping a
+secret key. The Phase 1 start screen was replaced in Phase 2 by session-based
+routing (see the Phase 2 entry); its connection check, `BackendHealthChecker`,
+is kept with its tests but nothing calls it yet.
 
 **Tooling:** local database harness, ktlint script, two CI workflows.
 

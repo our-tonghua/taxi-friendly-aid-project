@@ -6,22 +6,23 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.taxifriendlyaid.app.ui.start.StartRoute
+import com.taxifriendlyaid.app.ui.home.HomeRoute
 import kotlinx.serialization.Serializable
 
-/** Type-safe destinations of the root graph. Feature graphs are added here as they are built. */
+/** Type-safe destinations of the signed-in graph. Feature graphs are added here as they are built. */
 @Serializable
-data object StartDestination
+data object HomeDestination
 
+/** Everything a signed-in person can reach. The signed-out screens live in the auth feature's own host. */
 @Composable
 fun TfaNavHost(modifier: Modifier = Modifier, navController: NavHostController = rememberNavController()) {
     NavHost(
         navController = navController,
-        startDestination = StartDestination,
+        startDestination = HomeDestination,
         modifier = modifier,
     ) {
-        composable<StartDestination> {
-            StartRoute()
+        composable<HomeDestination> {
+            HomeRoute()
         }
     }
 }
