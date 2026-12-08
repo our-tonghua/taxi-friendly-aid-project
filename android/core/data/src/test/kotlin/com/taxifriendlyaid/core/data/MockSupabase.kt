@@ -10,6 +10,7 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.logging.LogLevel
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.storage.Storage
+import io.github.jan.supabase.storage.resumable.MemoryResumableCache
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.MockRequestHandleScope
 import io.ktor.client.engine.mock.respond
@@ -45,7 +46,11 @@ class MockSupabase(
             }
             install(Auth) { minimalConfig() }
             install(Postgrest)
-            install(Storage)
+            install(Storage) {
+                // The default cache for resumable uploads lives in SharedPreferences,
+                // which does not exist in a JVM unit test.
+                resumable { cache = MemoryResumableCache() }
+            }
         }
 
     suspend fun signIn(userId: String = USER_ID, email: String = USER_EMAIL) {
