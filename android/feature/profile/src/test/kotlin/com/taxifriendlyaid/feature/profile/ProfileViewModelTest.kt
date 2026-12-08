@@ -3,6 +3,7 @@ package com.taxifriendlyaid.feature.profile
 import com.taxifriendlyaid.core.common.result.AppError
 import com.taxifriendlyaid.core.model.ThemeMode
 import com.taxifriendlyaid.core.model.account.SessionState
+import com.taxifriendlyaid.core.model.account.UserRole
 import com.taxifriendlyaid.core.testing.FakeAuthRepository
 import com.taxifriendlyaid.core.testing.FakeProfileRepository
 import com.taxifriendlyaid.core.testing.FakeUserPreferencesRepository
@@ -17,6 +18,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -76,5 +78,33 @@ class ProfileViewModelTest {
 
         assertEquals(1, auth.signOuts)
         assertEquals(SessionState.SignedOut, auth.session.value)
+    }
+
+    @Test
+    fun `becoming a driver adds the role and opens driver verification once`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = subscribedViewModel()
+
+            viewModel.onBecomeDriver()
+
+            assertEquals(1, profiles.becomeDriverCalls)
+            assertEquals(setOf(UserRole.PASSENGER, UserRole.DRIVER), viewModel.uiState.value.profile?.roles)
+            assertTrue(viewModel.uiState.value.driverOnboardingRequested)
+            assertFalse(viewModel.uiState.value.isBecomingDriver)
+
+            viewModel.onDriverOnboardingOpened()
+            assertFalse(viewModel.uiState.value.driverOnboardingRequested)
+        }
+
+    @Test
+    fun `a failed attempt to become a driver is shown`() = runTest(mainDispatcherRule.testDispatcher) {
+        profiles.becomeDriverError = AppError.Business("account_not_active")
+        val viewModel = subscribedViewModel()
+
+        viewModel.onBecomeDriver()
+
+        assertEquals(AppError.Business("account_not_active"), viewModel.uiState.value.becomeDriverError)
+        assertFalse(viewModel.uiState.value.driverOnboardingRequested)
+        assertEquals(setOf(UserRole.PASSENGER), viewModel.uiState.value.profile?.roles)
     }
 }

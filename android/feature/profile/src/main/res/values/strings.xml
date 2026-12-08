@@ -24,6 +24,8 @@
 
     <string name="feature_profile_driving">Driving</string>
     <string name="feature_profile_driver_title">Driver verification</string>
+    <string name="feature_profile_become_driver">Become a driver</string>
+    <string name="feature_profile_become_driver_description">Want to drive? Add your license, vehicle and documents. You can take rides once we approve them, and you can still book rides yourself.</string>
     <string name="feature_profile_driver_status_draft">Complete each step, then send your details for review. You can take rides once they are approved.</string>
     <string name="feature_profile_driver_status_pending">We\'re reviewing your details. Nothing can be changed until the review is finished.</string>
     <string name="feature_profile_driver_status_approved">You\'re approved to drive. Keep your documents up to date.</string>

@@ -25,6 +25,10 @@ data class ProfileUiState(
     val isLoading: Boolean = false,
     val error: AppError? = null,
     val isSigningOut: Boolean = false,
+    val isBecomingDriver: Boolean = false,
+    val becomeDriverError: AppError? = null,
+    /** Set once the account became a driver account: the screen opens driver verification. */
+    val driverOnboardingRequested: Boolean = false,
 )
 
 /** The account overview: who is signed in, this device's appearance setting, and signing out. */
@@ -38,6 +42,9 @@ class ProfileViewModel @Inject constructor(
         val isLoading: Boolean = false,
         val error: AppError? = null,
         val isSigningOut: Boolean = false,
+        val isBecomingDriver: Boolean = false,
+        val becomeDriverError: AppError? = null,
+        val driverOnboardingRequested: Boolean = false,
     )
 
     private val status = MutableStateFlow(Status())
@@ -54,6 +61,9 @@ class ProfileViewModel @Inject constructor(
                 isLoading = status.isLoading,
                 error = status.error,
                 isSigningOut = status.isSigningOut,
+                isBecomingDriver = status.isBecomingDriver,
+                becomeDriverError = status.becomeDriverError,
+                driverOnboardingRequested = status.driverOnboardingRequested,
             )
         }.stateIn(
             scope = viewModelScope,
@@ -84,6 +94,29 @@ class ProfileViewModel @Inject constructor(
         // The session ends and the app replaces the signed-in screens.
         viewModelScope.launch { authRepository.signOut() }
     }
+
+    /**
+     * Adds the driver role. A passenger stays a passenger as well, and the
+     * new driver can take rides only after verification.
+     */
+    fun onBecomeDriver() {
+        if (status.value.isBecomingDriver) return
+        status.update { it.copy(isBecomingDriver = true, becomeDriverError = null) }
+        viewModelScope.launch {
+            when (val result = profileRepository.becomeDriver()) {
+                is AppResult.Success -> status.update {
+                    it.copy(isBecomingDriver = false, driverOnboardingRequested = true)
+                }
+
+                is AppResult.Failure -> status.update {
+                    it.copy(isBecomingDriver = false, becomeDriverError = result.error)
+                }
+            }
+        }
+    }
+
+    /** The screen calls this once it has opened driver verification. */
+    fun onDriverOnboardingOpened() = status.update { it.copy(driverOnboardingRequested = false) }
 
     private companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L

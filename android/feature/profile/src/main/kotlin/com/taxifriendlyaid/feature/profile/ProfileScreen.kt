@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +44,12 @@ internal fun ProfileRoute(
     viewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    LaunchedEffect(uiState.driverOnboardingRequested) {
+        if (uiState.driverOnboardingRequested) {
+            viewModel.onDriverOnboardingOpened()
+            onOpenDriverOnboarding()
+        }
+    }
     ProfileScreen(
         uiState = uiState,
         onBack = onBack,
@@ -51,6 +58,7 @@ internal fun ProfileRoute(
         onRetry = viewModel::refresh,
         onThemeModeChange = viewModel::onThemeModeChange,
         onSignOut = viewModel::onSignOut,
+        onBecomeDriver = viewModel::onBecomeDriver,
     )
 }
 
@@ -64,6 +72,7 @@ internal fun ProfileScreen(
     onThemeModeChange: (ThemeMode) -> Unit,
     onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
+    onBecomeDriver: () -> Unit = {},
 ) {
     TfaScreen(title = stringResource(R.string.feature_profile_title), onBack = onBack, modifier = modifier) { padding ->
         val profile = uiState.profile
@@ -83,12 +92,23 @@ internal fun ProfileScreen(
             if (profile != null) {
                 AccountSection(profile)
                 TfaOutlinedButton(text = stringResource(R.string.feature_profile_edit_title), onClick = onEditDetails)
+                HorizontalDivider()
+                SectionTitle(stringResource(R.string.feature_profile_driving))
                 if (profile.isDriver) {
-                    HorizontalDivider()
-                    SectionTitle(stringResource(R.string.feature_profile_driving))
                     TfaOutlinedButton(
                         text = stringResource(R.string.feature_profile_driver_title),
                         onClick = onOpenDriverOnboarding,
+                    )
+                } else {
+                    Text(
+                        text = stringResource(R.string.feature_profile_become_driver_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    uiState.becomeDriverError?.let { ErrorBanner(message = it.userMessage()) }
+                    TfaOutlinedButton(
+                        text = stringResource(R.string.feature_profile_become_driver),
+                        onClick = onBecomeDriver,
+                        loading = uiState.isBecomingDriver,
                     )
                 }
             }
