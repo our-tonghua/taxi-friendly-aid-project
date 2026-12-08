@@ -12,6 +12,7 @@ import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
+import io.github.jan.supabase.storage.Storage
 import javax.inject.Singleton
 
 @Module
@@ -29,7 +30,7 @@ object NetworkModule {
         BackendHealthChecker(config, dispatchers)
 
     /**
-     * The one authenticated client for PostgREST and Auth. Realtime, Storage
+     * The one authenticated client for Auth, PostgREST and Storage. Realtime
      * and Functions are installed in the phases that first use them.
      *
      * Injecting this with an unusable configuration is a programming error:
@@ -47,6 +48,7 @@ object NetworkModule {
         ) {
             install(Auth)
             install(Postgrest)
+            install(Storage)
         }
     }
 }
