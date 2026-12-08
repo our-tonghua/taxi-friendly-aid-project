@@ -12,14 +12,28 @@ after(closePool);
 const CLIENT_FUNCTIONS = [
   'admin_grant_role(uuid,app_role,text)',
   'admin_list_settings()',
+  'admin_review_driver(uuid,driver_verification_status,text)',
+  'admin_review_driver_document(uuid,boolean,text)',
   'admin_revoke_role(uuid,app_role,text)',
   'admin_set_account_status(uuid,account_status,text)',
   'admin_set_user_permission(uuid,app_permission,boolean,text)',
   'admin_update_setting(text,jsonb,text)',
+  'become_driver()',
+  'driver_onboarding_status()',
+  'driver_set_availability(boolean)',
+  'driver_submit_for_review()',
+  'driver_update_location(double precision,double precision,integer,real,real)',
+  'nearby_drivers(double precision,double precision,integer)',
+  'register_device_token(text)',
+  'unregister_device_token(text)',
 ];
 
 /** Functions in `public` reserved for Edge Functions holding the service-role key. */
-const SERVICE_ONLY_FUNCTIONS = ['service_bootstrap_admin(uuid)'];
+const SERVICE_ONLY_FUNCTIONS = [
+  'service_bootstrap_admin(uuid)',
+  'service_claim_pending_pushes(integer)',
+  'service_complete_push(uuid,boolean,text[])',
+];
 
 /** Predicates in `private` that RLS policies call on behalf of the signed-in user. */
 const POLICY_PREDICATES = [
@@ -30,7 +44,15 @@ const POLICY_PREDICATES = [
 ];
 
 /** Direct table writes allowed to signed-in users (always further limited by RLS). */
-const CLIENT_WRITES = ['profiles: UPDATE (avatar_path, full_name, locale, phone)'];
+const CLIENT_WRITES = [
+  'driver_documents: DELETE',
+  'driver_documents: INSERT (document_type, expires_on, storage_path)',
+  'driver_profiles: UPDATE (license_country, license_expires_on, license_number)',
+  'notifications: UPDATE (read_at)',
+  'profiles: UPDATE (avatar_path, full_name, locale, phone)',
+  'vehicles: INSERT (category, color, make, model, model_year, registration_number, seats, vin)',
+  'vehicles: UPDATE (category, color, is_active, make, model, model_year, registration_number, seats, vin)',
+];
 
 const ownFunctions = `
   select p.oid, n.nspname as schema, p.oid::regprocedure::text as signature, p.prosecdef, p.proconfig

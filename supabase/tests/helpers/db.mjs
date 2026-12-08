@@ -26,6 +26,27 @@ export async function sql(text, params = []) {
   return (await pool.query(text, params)).rows;
 }
 
+/**
+ * Run one statement as the superuser with triggers disabled. For putting data
+ * into a state that only the passage of time produces (an expired licence, an
+ * old timestamp) without the triggers that guard normal edits reacting to it.
+ */
+export async function sqlWithoutTriggers(text, params = []) {
+  const client = await pool.connect();
+  try {
+    await client.query('begin');
+    await client.query("set local session_replication_role = 'replica'");
+    const { rows } = await client.query(text, params);
+    await client.query('commit');
+    return rows;
+  } catch (error) {
+    await client.query('rollback').catch(() => {});
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
 /** First row of a superuser query, or undefined. */
 export async function one(text, params = []) {
   return (await sql(text, params))[0];
@@ -106,5 +127,71 @@ export async function createUser({ role = 'passenger', name = 'Test User', verif
 export async function createStaff(role = 'admin') {
   const id = await createUser({ name: `Test ${role}` });
   await sql('insert into public.user_roles (user_id, role) values ($1, $2)', [id, role]);
+  return id;
+}
+
+// ── Geography ───────────────────────────────────────────────────────────────
+
+/**
+ * A random spot on the map for one test. Dispatch and nearby queries are
+ * spatial, so each test works in its own area and cannot see drivers created
+ * by another test.
+ */
+export function randomArea() {
+  const latitude = Number((Math.random() * 100 - 50).toFixed(3));
+  const longitude = Number((Math.random() * 300 - 150).toFixed(3));
+  return {
+    latitude,
+    longitude,
+    /** A point `metres` north of the centre (1 degree of latitude is about 111.32 km). */
+    north: (metres) => ({ latitude: latitude + metres / 111_320, longitude }),
+  };
+}
+
+// ── Driver factories ────────────────────────────────────────────────────────
+
+let plateCounter = 0;
+const uniquePlate = () => `T${Date.now().toString(36).toUpperCase().slice(-6)}${(plateCounter++).toString(36).toUpperCase()}`;
+
+/**
+ * A driver who has passed verification. Set up directly in SQL for speed; the
+ * onboarding and review functions have their own tests that use the real path.
+ */
+export async function createApprovedDriver({ category = 'standard', name = 'Test Driver' } = {}) {
+  const id = await createUser({ role: 'driver', name });
+  await sql("update public.profiles set phone = '+14155550123' where id = $1", [id]);
+  await sql(
+    `insert into public.vehicles (driver_id, registration_number, make, model, color, category)
+     values ($1, $2, 'Toyota', 'Prius', 'White', $3)`,
+    [id, uniquePlate(), category],
+  );
+  await sql(
+    `insert into public.driver_documents (driver_id, document_type, storage_path, status)
+     select $1::uuid, t::public.driver_document_type, $1::text || '/' || t || '-' || gen_random_uuid() || '.pdf', 'approved'
+     from jsonb_array_elements_text(private.setting('driver.required_documents')) as t`,
+    [id],
+  );
+  await sql(
+    `update public.driver_profiles
+     set license_number = 'DL' || upper(substr(md5($1::text), 1, 8)), license_country = 'US',
+         license_expires_on = current_date + 365, verification_status = 'approved'
+     where user_id = $1::uuid`,
+    [id],
+  );
+  return id;
+}
+
+/** Put a driver on the road at a position, through the real client functions. */
+export async function goOnline(driverId, { latitude, longitude }) {
+  await asUser(driverId, async (db) => {
+    await db.query('select public.driver_set_availability(true)');
+    await db.query('select public.driver_update_location($1, $2)', [latitude, longitude]);
+  });
+}
+
+/** An approved driver who is available at the given position. */
+export async function createOnlineDriver(position, options = {}) {
+  const id = await createApprovedDriver(options);
+  await goOnline(id, position);
   return id;
 }
