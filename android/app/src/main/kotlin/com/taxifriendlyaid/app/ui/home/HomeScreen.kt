@@ -1,8 +1,11 @@
 package com.taxifriendlyaid.app.ui.home
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -26,19 +29,22 @@ import com.taxifriendlyaid.core.ui.TfaScreen
 import com.taxifriendlyaid.core.ui.userMessage
 
 @Composable
-fun HomeRoute(modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeRoute(onOpenProfile: () -> Unit, modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(uiState = uiState, onRetry = viewModel::refresh, onSignOut = viewModel::signOut, modifier = modifier)
+    HomeScreen(uiState = uiState, onRetry = viewModel::refresh, onOpenProfile = onOpenProfile, modifier = modifier)
 }
 
 @Composable
-fun HomeScreen(uiState: HomeUiState, onRetry: () -> Unit, onSignOut: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(uiState: HomeUiState, onRetry: () -> Unit, onOpenProfile: () -> Unit, modifier: Modifier = Modifier) {
     TfaScreen(
         title = stringResource(R.string.app_name),
         modifier = modifier,
         actions = {
-            TextButton(onClick = onSignOut, enabled = !uiState.isSigningOut) {
-                Text(stringResource(R.string.home_sign_out))
+            IconButton(onClick = onOpenProfile) {
+                Icon(
+                    imageVector = Icons.Filled.AccountCircle,
+                    contentDescription = stringResource(R.string.home_profile),
+                )
             }
         },
     ) { padding ->
@@ -89,7 +95,7 @@ private fun HomeScreenPreview() {
                 ),
             ),
             onRetry = {},
-            onSignOut = {},
+            onOpenProfile = {},
         )
     }
 }

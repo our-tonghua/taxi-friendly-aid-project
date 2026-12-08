@@ -7,6 +7,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.taxifriendlyaid.app.ui.home.HomeRoute
+import com.taxifriendlyaid.feature.profile.navigation.navigateToProfile
+import com.taxifriendlyaid.feature.profile.navigation.profileScreens
 import kotlinx.serialization.Serializable
 
 /** Type-safe destinations of the signed-in graph. Feature graphs are added here as they are built. */
@@ -22,7 +24,8 @@ fun TfaNavHost(modifier: Modifier = Modifier, navController: NavHostController =
         modifier = modifier,
     ) {
         composable<HomeDestination> {
-            HomeRoute()
+            HomeRoute(onOpenProfile = navController::navigateToProfile)
         }
+        profileScreens(navController)
     }
 }

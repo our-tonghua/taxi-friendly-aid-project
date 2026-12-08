@@ -1,0 +1,12 @@
+plugins {
+    id("tfa.android.feature")
+}
+
+android {
+    namespace = "com.taxifriendlyaid.feature.profile"
+}
+
+dependencies {
+    // The theme choice is a device preference, not part of the account.
+    implementation(project(":core:datastore"))
+}

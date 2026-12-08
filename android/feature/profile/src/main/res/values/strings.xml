@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_profile_title">Profile</string>
+    <string name="feature_profile_retry">Try again</string>
+    <string name="feature_profile_no_phone">No phone number</string>
+    <string name="feature_profile_role_passenger">Passenger</string>
+    <string name="feature_profile_role_driver">Driver</string>
+    <string name="feature_profile_role_support">Support</string>
+    <string name="feature_profile_role_admin">Administrator</string>
+
+    <string name="feature_profile_appearance">Appearance</string>
+    <string name="feature_profile_theme_system">Use device setting</string>
+    <string name="feature_profile_theme_light">Light</string>
+    <string name="feature_profile_theme_dark">Dark</string>
+
+    <string name="feature_profile_sign_out">Sign out</string>
+</resources>

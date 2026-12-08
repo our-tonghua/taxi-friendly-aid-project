@@ -12,6 +12,6 @@
     <string name="home_greeting">Hi, %1$s</string>
     <string name="home_passenger_message">Your account is ready. Booking rides arrives in a later update.</string>
     <string name="home_driver_message">Before you can take rides, add your license, vehicle and documents for review.</string>
-    <string name="home_sign_out">Sign out</string>
+    <string name="home_profile">Profile</string>
     <string name="home_retry">Try again</string>
 </resources>
