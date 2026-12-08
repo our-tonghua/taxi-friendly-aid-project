@@ -42,6 +42,11 @@ internal fun Project.configureAndroidCommon(extension: CommonExtension) {
             sourceCompatibility = BuildConfiguration.javaVersion
             targetCompatibility = BuildConfiguration.javaVersion
         }
+
+        // JVM unit tests run against stubbed Android classes. Returning defaults
+        // instead of throwing lets libraries that log through android.util.Log
+        // (supabase-kt does) be exercised in plain unit tests.
+        testOptions.unitTests.isReturnDefaultValues = true
     }
 
     // The Android Gradle plugin compiles Kotlin itself (built-in Kotlin) and
