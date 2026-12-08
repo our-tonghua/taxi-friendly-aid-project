@@ -38,6 +38,62 @@ Integrations that need credentials are written against an interface and tested
 with fakes. Until someone supplies real keys, none of them has been exercised
 against the live service, and `PROJECT_STATUS.md` says so per integration.
 
+## Backend
+
+### Local database
+
+`scripts/db-local.sh` runs a private, throwaway PostgreSQL cluster on
+`127.0.0.1:54329`. It never touches an existing PostgreSQL installation and
+needs no Docker.
+
+```bash
+scripts/db-local.sh test     # rebuild from zero, then run every backend test
+scripts/test-report.sh       # same, but print only the summary and failures
+scripts/db-local.sh reset    # rebuild only: shim + all migrations
+scripts/db-local.sh psql     # SQL shell on the test database
+scripts/db-local.sh down     # stop the cluster
+```
+
+On Debian or Ubuntu the prerequisites are
+`postgresql-16 postgresql-16-postgis-3`. PostGIS must be built for the exact
+PostgreSQL minor version installed; if `create extension postgis` fails with an
+undefined symbol, upgrade `postgresql-16` to the current minor release.
+
+### Database tests
+
+Tests live in `supabase/tests/*.test.mjs` and use Node's built-in test runner
+with the `pg` driver. They run against real PostgreSQL through the same
+database roles and JWT claims that PostgREST sets, so RLS and grants behave as
+in production. `helpers/db.mjs` provides `asUser`, `asAnon`, `asService` and
+the data factories.
+
+`privileges.test.mjs` holds allowlists of everything clients may call or write.
+When a migration adds a client-callable function or a writable column, add it
+there in the same commit; otherwise the suite fails by design.
+
+### Against a real Supabase stack
+
+With Docker and the Supabase CLI installed:
+
+```bash
+supabase start                 # applies supabase/migrations
+cd supabase/tests && npm ci
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres npm test
+```
+
+The shim in `supabase/tests/shim/` is only for the Docker-free harness and must
+not be applied to a Supabase project. Running the suite against `supabase
+start` has not been done yet; the harness is the verified path so far.
+
+### Writing a migration
+
+```bash
+supabase migration new <description>      # or create <UTC timestamp>_<description>.sql by hand
+scripts/db-local.sh test
+```
+
+Rules are in [CONTRIBUTING.md](../CONTRIBUTING.md#database-changes).
+
 ## Toolchain versions
 
 Android versions are declared once in `android/gradle/libs.versions.toml`.
