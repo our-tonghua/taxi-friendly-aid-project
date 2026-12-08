@@ -1,0 +1,53 @@
+# ── Secrets and local configuration ─────────────────────────────────────────
+# Real credentials never belong in the repository. See .env.example.
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+secrets.properties
+local.properties
+google-services.json
+service-account*.json
+*-firebase-adminsdk-*.json
+
+# ── Android / Gradle ────────────────────────────────────────────────────────
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+.kotlin/
+
+# ── IDEs ────────────────────────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ── Node / Deno (database tests, edge functions, admin dashboard) ───────────
+node_modules/
+.next/
+out/
+coverage/
+npm-debug.log*
+deno.lock.tmp
+
+# ── Supabase CLI local state ────────────────────────────────────────────────
+supabase/.branches/
+supabase/.temp/
+supabase/.env
+
+# ── Local database harness ──────────────────────────────────────────────────
+.local/
+
+# ── Test and analysis reports ───────────────────────────────────────────────
+reports/
+*.log

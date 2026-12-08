@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.jar binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.pdf binary
+
+# Keep generated lockfiles out of code-review diffs.
+package-lock.json linguist-generated=true
