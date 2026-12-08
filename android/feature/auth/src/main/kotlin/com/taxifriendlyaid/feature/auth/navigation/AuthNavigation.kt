@@ -7,15 +7,20 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.taxifriendlyaid.feature.auth.signin.SignInRoute
+import com.taxifriendlyaid.feature.auth.verify.VerifyEmailRoute
 import com.taxifriendlyaid.feature.auth.welcome.WelcomeScreen
 import kotlinx.serialization.Serializable
 
 @Serializable
 internal data object WelcomeDestination
 
-/** [email] pre-fills the form, for example after verifying an address. */
+/** [email] pre-fills the form. [emailVerified] says the address was just confirmed. */
 @Serializable
-internal data class SignInDestination(val email: String = "")
+internal data class SignInDestination(val email: String = "", val emailVerified: Boolean = false)
+
+/** [codeJustSent] is true when Supabase sent the code a moment ago, so resending waits a minute. */
+@Serializable
+internal data class VerifyEmailDestination(val email: String, val codeJustSent: Boolean = false)
 
 /**
  * Everything a signed-out person can do. The app shows this while there is no
@@ -35,8 +40,18 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
             SignInRoute(
                 onBack = { navController.popBackStack() },
                 onForgotPassword = null,
-                onVerifyEmail = null,
+                onVerifyEmail = { email -> navController.navigate(VerifyEmailDestination(email = email)) },
                 onCreateAccount = null,
+            )
+        }
+        composable<VerifyEmailDestination> {
+            VerifyEmailRoute(
+                onBack = { navController.popBackStack() },
+                onSignInRequired = { email ->
+                    navController.navigate(SignInDestination(email = email, emailVerified = true)) {
+                        popUpTo<WelcomeDestination>()
+                    }
+                },
             )
         }
     }

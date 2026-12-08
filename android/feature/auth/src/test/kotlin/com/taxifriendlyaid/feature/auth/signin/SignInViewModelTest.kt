@@ -32,6 +32,21 @@ class SignInViewModelTest {
     }
 
     @Test
+    fun `a just-confirmed address is acknowledged`() {
+        val viewModel = SignInViewModel(
+            auth,
+            SavedStateHandle(
+                mapOf(
+                    "email" to "pat@example.com",
+                    "emailVerified" to true,
+                ),
+            ),
+        )
+        assertTrue(viewModel.uiState.value.emailVerified)
+        assertFalse(viewModel().uiState.value.emailVerified)
+    }
+
+    @Test
     fun `invalid input is reported per field and nothing is sent`() {
         val viewModel = viewModel()
         viewModel.onEmailChange("not-an-email")

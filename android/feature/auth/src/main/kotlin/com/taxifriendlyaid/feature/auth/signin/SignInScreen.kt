@@ -24,6 +24,7 @@ import com.taxifriendlyaid.core.designsystem.theme.TfaTheme
 import com.taxifriendlyaid.core.domain.validation.FieldError
 import com.taxifriendlyaid.core.ui.ErrorBanner
 import com.taxifriendlyaid.core.ui.FormColumn
+import com.taxifriendlyaid.core.ui.InfoBanner
 import com.taxifriendlyaid.core.ui.TfaScreen
 import com.taxifriendlyaid.core.ui.userMessage
 import com.taxifriendlyaid.feature.auth.R
@@ -64,6 +65,9 @@ fun SignInScreen(
     TfaScreen(title = stringResource(R.string.feature_auth_sign_in), onBack = onBack, modifier = modifier) { padding ->
         FormColumn(contentPadding = padding) {
             uiState.error?.let { ErrorBanner(message = it.userMessage()) }
+            if (uiState.emailVerified && uiState.error == null) {
+                InfoBanner(message = stringResource(R.string.feature_auth_email_verified))
+            }
 
             TfaTextField(
                 value = uiState.email,

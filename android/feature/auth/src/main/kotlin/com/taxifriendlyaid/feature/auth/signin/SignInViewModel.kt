@@ -25,6 +25,8 @@ data class SignInUiState(
     val error: AppError? = null,
     /** Set when the password was right but the email is not verified yet: the screen offers the code step. */
     val unverifiedEmail: String? = null,
+    /** The address was confirmed just before this screen opened. */
+    val emailVerified: Boolean = false,
 )
 
 /**
@@ -34,7 +36,12 @@ data class SignInUiState(
 @HiltViewModel
 class SignInViewModel @Inject constructor(private val auth: AuthRepository, savedStateHandle: SavedStateHandle) :
     ViewModel() {
-    private val state = MutableStateFlow(SignInUiState(email = savedStateHandle.get<String>(EMAIL_ARGUMENT).orEmpty()))
+    private val state = MutableStateFlow(
+        SignInUiState(
+            email = savedStateHandle.get<String>(EMAIL_ARGUMENT).orEmpty(),
+            emailVerified = savedStateHandle.get<Boolean>(EMAIL_VERIFIED_ARGUMENT) ?: false,
+        ),
+    )
     val uiState: StateFlow<SignInUiState> = state.asStateFlow()
 
     fun onEmailChange(value: String) = state.update { it.copy(email = value, emailError = null, error = null) }
@@ -74,8 +81,9 @@ class SignInViewModel @Inject constructor(private val auth: AuthRepository, save
     }
 
     internal companion object {
-        /** The name of the email property of the sign-in route, read back from saved state. */
+        /** Property names of the sign-in route, read back from saved state. */
         const val EMAIL_ARGUMENT = "email"
+        const val EMAIL_VERIFIED_ARGUMENT = "emailVerified"
         const val EMAIL_NOT_CONFIRMED = "email_not_confirmed"
     }
 }
