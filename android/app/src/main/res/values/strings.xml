@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Taxi Friendly Aid</string>
+
+    <!-- Start screen (foundation build) -->
+    <string name="start_tagline">Rides you can rely on.</string>
+    <string name="start_development_notice">Development build. Sign-in and booking are not available yet.</string>
+
+    <string name="start_appearance_title">Appearance</string>
+    <string name="theme_mode_system">Use device setting</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
+
+    <string name="start_backend_title">Service connection</string>
+    <string name="backend_status_checking">Checking the connection…</string>
+    <string name="backend_status_connected">Connected.</string>
+    <string name="backend_status_unreachable">Can\'t reach the service. Check your internet connection and try again.</string>
+    <string name="backend_status_key_rejected">The service rejected this build\'s access key. Check SUPABASE_ANON_KEY.</string>
+    <string name="backend_status_failed">The service answered with an error. Try again in a moment.</string>
+    <string name="backend_status_not_configured">This build has no service configuration. Set SUPABASE_URL and SUPABASE_ANON_KEY in android/local.properties and rebuild.</string>
+    <string name="backend_status_invalid_url">SUPABASE_URL is not a valid https address.</string>
+    <string name="backend_status_secret_key">SUPABASE_ANON_KEY contains a secret key. Only the public anon key may be built into the app. Replace it and rotate the exposed key.</string>
+    <string name="action_retry">Try again</string>
+</resources>
