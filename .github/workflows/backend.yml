@@ -1,0 +1,40 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths: ["supabase/**", "scripts/**", ".github/workflows/backend.yml"]
+  pull_request:
+    paths: ["supabase/**", "scripts/**", ".github/workflows/backend.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  database-tests:
+    name: Migrations and database tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: supabase/tests/package-lock.json
+
+      # PostGIS must match the server's minor version, so upgrade both together.
+      - name: Install PostgreSQL 16 with PostGIS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-postgis-3
+
+      # Rebuilds a throwaway database from zero (shim + every migration), then
+      # runs the suite with real concurrent connections. No secrets are needed.
+      - name: Run backend tests
+        run: scripts/db-local.sh test
