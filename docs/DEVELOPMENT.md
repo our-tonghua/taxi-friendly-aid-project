@@ -1,0 +1,69 @@
+# Development guide
+
+## Prerequisites
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| JDK | 17 or newer (21 recommended) | Android build |
+| Android Studio | A release that supports AGP 9.3 | Android development |
+| Android SDK | Platform 36, Build Tools 36.0.0 | Android build |
+| PostgreSQL + PostGIS | 15 or newer, PostGIS 3 | Local database harness |
+| Node.js | 22 or newer | Database tests |
+| Docker + Supabase CLI | Current | Optional: full local Supabase stack |
+
+## External accounts and keys
+
+Nothing below is needed to run the database tests. Each item is needed from the
+phase shown. Names match `.env.example`; real values never go in the repository.
+
+| Service | What to create | Used by | From phase |
+| --- | --- | --- | --- |
+| Supabase | A project. Copy the URL and anon key; enable the PostGIS and pg_cron extensions; enable the Email and Google auth providers | App, backend | 1 |
+| Google Cloud | A project with billing. An **Android key** (Maps SDK for Android, restricted to package + SHA-1) and a **server key** (Routes, Places (New), Geocoding, restricted by API) | Maps, routing | 3 |
+| Google OAuth | A consent screen and a **web** client ID; add it to Supabase Auth's Google provider | Google sign-in | 2 |
+| Firebase | A project with the Android app registered; download `google-services.json`; create a service account for the FCM HTTP v1 API | Push notifications | 4 |
+| Payment provider | A merchant account, API secret and webhook signing secret; register the `payments-webhook` function URL | Wallet top-ups | 6 |
+| Google Play Console | Developer account and app signing | Release | 10 |
+
+Where each value goes:
+
+| Value | Location |
+| --- | --- |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `MAPS_API_KEY`, `GOOGLE_WEB_CLIENT_ID` | `android/local.properties` (git-ignored), or environment variables in CI |
+| `GOOGLE_MAPS_SERVER_KEY`, `FIREBASE_*`, `PAYMENT_*` | Supabase Edge Function secrets (`supabase secrets set`) |
+| `SUPABASE_SERVICE_ROLE_KEY` | Injected into Edge Functions by Supabase. Never in the app |
+| `google-services.json` | `android/app/` (git-ignored) |
+
+Integrations that need credentials are written against an interface and tested
+with fakes. Until someone supplies real keys, none of them has been exercised
+against the live service, and `PROJECT_STATUS.md` says so per integration.
+
+## Toolchain versions
+
+Android versions are declared once in `android/gradle/libs.versions.toml`.
+
+| Component | Version |
+| --- | --- |
+| Gradle | 9.7.1 |
+| Android Gradle plugin | 9.3.2 |
+| Kotlin | 2.3.0 |
+| KSP | 2.3.4 |
+| Hilt | 2.59 |
+| Compose BOM | 2025.09.01 |
+| compileSdk / targetSdk / minSdk | 36 / 36 / 26 |
+
+**Why these and not the newest of each.** The environment this foundation was
+written in could not reach Maven Central or Google's Maven repository, so no
+Gradle build could be executed there. Rather than combine the latest release of
+every library and hope, the core toolchain mirrors the combination that
+Google's *Now in Android* sample was building in CI in November 2026. Newer
+releases exist (AGP 9.5, Kotlin 2.5, Compose BOM 2026.11). Upgrade through pull
+requests once CI is green, so each bump is proven by a real build.
+`minSdk 26` (Android 8.0) keeps `java.time` available without desugaring.
+
+Android Gradle plugin 9 compiles Kotlin itself, so modules do not apply
+`org.jetbrains.kotlin.android`.
+
+## Commit conventions
+
+See [CONTRIBUTING.md](../CONTRIBUTING.md).
