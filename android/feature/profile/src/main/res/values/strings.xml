@@ -14,4 +14,11 @@
     <string name="feature_profile_theme_dark">Dark</string>
 
     <string name="feature_profile_sign_out">Sign out</string>
+
+    <string name="feature_profile_edit_title">Edit details</string>
+    <string name="feature_profile_full_name">Full name</string>
+    <string name="feature_profile_phone">Phone number (optional)</string>
+    <string name="feature_profile_phone_hint">Include the country code, for example +44 7700 900123</string>
+    <string name="feature_profile_phone_invalid">Enter the number with its country code, starting with +</string>
+    <string name="feature_profile_save">Save</string>
 </resources>

@@ -36,11 +36,16 @@ import com.taxifriendlyaid.core.ui.TfaScreen
 import com.taxifriendlyaid.core.ui.userMessage
 
 @Composable
-internal fun ProfileRoute(onBack: () -> Unit, viewModel: ProfileViewModel = hiltViewModel()) {
+internal fun ProfileRoute(
+    onBack: () -> Unit,
+    onEditDetails: () -> Unit,
+    viewModel: ProfileViewModel = hiltViewModel(),
+) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     ProfileScreen(
         uiState = uiState,
         onBack = onBack,
+        onEditDetails = onEditDetails,
         onRetry = viewModel::refresh,
         onThemeModeChange = viewModel::onThemeModeChange,
         onSignOut = viewModel::onSignOut,
@@ -51,6 +56,7 @@ internal fun ProfileRoute(onBack: () -> Unit, viewModel: ProfileViewModel = hilt
 internal fun ProfileScreen(
     uiState: ProfileUiState,
     onBack: () -> Unit,
+    onEditDetails: () -> Unit,
     onRetry: () -> Unit,
     onThemeModeChange: (ThemeMode) -> Unit,
     onSignOut: () -> Unit,
@@ -71,7 +77,10 @@ internal fun ProfileScreen(
                     loading = uiState.isLoading,
                 )
             }
-            if (profile != null) AccountSection(profile)
+            if (profile != null) {
+                AccountSection(profile)
+                TfaOutlinedButton(text = stringResource(R.string.feature_profile_edit_title), onClick = onEditDetails)
+            }
 
             HorizontalDivider()
             SectionTitle(stringResource(R.string.feature_profile_appearance))
@@ -169,6 +178,7 @@ private fun ProfileScreenPreview() {
                 ),
             ),
             onBack = {},
+            onEditDetails = {},
             onRetry = {},
             onThemeModeChange = {},
             onSignOut = {},
