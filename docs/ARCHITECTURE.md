@@ -95,6 +95,7 @@ on each other; they meet through navigation routes owned by `app`.
 | `core:database` | Android library | Room cache | 5 |
 | `core:location` | Android library | Fused location, permission state | 3 |
 | `core:ui` | Android library | Feature-agnostic composables built on the design system | 2 |
+| `core:testing` | Android library | Repository fakes, test data and a main-dispatcher rule, used by unit tests only | 2 |
 | `feature:auth` | feature | Welcome, registration, login, recovery | 2 |
 | `feature:profile` | feature | Profile and settings, driver documents | 2 |
 | `feature:maps` | feature | Map, place search, route options | 3 |
