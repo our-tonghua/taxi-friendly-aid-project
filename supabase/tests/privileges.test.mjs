@@ -11,6 +11,7 @@ after(closePool);
 /** Functions in `public` that a signed-in user may call. Each checks its own authorization. */
 const CLIENT_FUNCTIONS = [
   'admin_adjust_wallet(uuid,wallet_account_kind,bigint,text,text)',
+  'admin_grant_reward(uuid,uuid,bigint,text,text)',
   'admin_grant_role(uuid,app_role,text)',
   'admin_list_settings()',
   'admin_review_driver(uuid,driver_verification_status,text)',
@@ -26,6 +27,7 @@ const CLIENT_FUNCTIONS = [
   'driver_update_location(double precision,double precision,integer,real,real)',
   'nearby_drivers(double precision,double precision,integer)',
   'register_device_token(text)',
+  'reward_daily_checkin()',
   'unregister_device_token(text)',
 ];
 
@@ -55,6 +57,8 @@ const CLIENT_WRITES = [
   'notifications: UPDATE (read_at)',
   'payment_methods: DELETE',
   'profiles: UPDATE (avatar_path, full_name, locale, phone)',
+  'reward_campaigns: INSERT (amount, code, credit_ttl_days, description, ends_at, is_active, name, per_user_limit, starts_at, streak_amounts, total_budget, trigger)',
+  'reward_campaigns: UPDATE (amount, credit_ttl_days, description, ends_at, is_active, name, per_user_limit, starts_at, streak_amounts, total_budget)',
   'vehicles: INSERT (category, color, make, model, model_year, registration_number, seats, vin)',
   'vehicles: UPDATE (category, color, is_active, make, model, model_year, registration_number, seats, vin)',
 ];
