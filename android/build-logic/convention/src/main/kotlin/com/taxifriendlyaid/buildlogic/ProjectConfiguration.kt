@@ -6,6 +6,7 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.artifacts.VersionCatalogsExtension
 import org.gradle.api.tasks.testing.Test
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
 import org.gradle.kotlin.dsl.getByType
@@ -68,6 +69,8 @@ internal fun Project.configureUnitTests() {
     tasks.withType<Test>().configureEach {
         testLogging {
             events("failed", "skipped")
+            // Full messages make CI failures readable without downloading the reports.
+            exceptionFormat = TestExceptionFormat.FULL
             showStackTraces = true
         }
     }

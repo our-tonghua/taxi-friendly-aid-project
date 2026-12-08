@@ -151,14 +151,13 @@ class SupabaseDriverOnboardingRepositoryTest {
         supabase.signIn()
         val upload = DocumentUpload(DriverDocumentType.IDENTITY, byteArrayOf(1, 2, 3), "application/pdf", null)
 
-        assertEquals(
-            AppResult.Success(Unit),
-            SupabaseDriverOnboardingRepository(supabase.client).uploadDocument(upload),
-        )
+        val result = SupabaseDriverOnboardingRepository(supabase.client).uploadDocument(upload)
 
+        val sent = supabase.requests.map { "${it.method.value} ${it.url}" }
+        assertEquals("requests: $sent", AppResult.Success(Unit), result)
         val file = supabase.requests.single { it.path().contains("/storage/v1/object/") }
         val storedPath = file.path().substringAfter("/storage/v1/object/driver-documents/")
-        assertTrue(storedPath, storedPath.matches(Regex("$USER_ID/identity-[0-9a-f-]{36}\\.pdf")))
+        assertTrue("stored at $storedPath", storedPath.matches(Regex("$USER_ID/identity-[0-9a-f-]{36}\\.pdf")))
         val row = supabase.request("POST", "/driver_documents").bodyJson().jsonArray.single().jsonObject
         assertEquals(storedPath, row["storage_path"]?.jsonPrimitive?.content)
         assertEquals("identity", row["document_type"]?.jsonPrimitive?.content)
