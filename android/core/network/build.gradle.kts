@@ -28,11 +28,13 @@ android {
     defaultConfig {
         buildConfigField("String", "SUPABASE_URL", buildConfigString("SUPABASE_URL"))
         buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString("SUPABASE_ANON_KEY"))
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", buildConfigString("GOOGLE_WEB_CLIENT_ID"))
     }
 }
 
 dependencies {
     api(project(":core:common"))
+    api(project(":core:model"))
 
     api(platform(libs.supabase.bom))
     api(libs.supabase.auth)

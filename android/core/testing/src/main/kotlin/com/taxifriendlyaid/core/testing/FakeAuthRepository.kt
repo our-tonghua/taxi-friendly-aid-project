@@ -31,6 +31,9 @@ class FakeAuthRepository(initial: SessionState = SessionState.SignedOut) : AuthR
     var verifyEmailResult: AppResult<EmailVerificationOutcome> = AppResult.Success(EmailVerificationOutcome.SIGNED_IN)
     val emailVerifications = mutableListOf<Pair<String, String>>()
 
+    var googleSignInResult: AppResult<Unit> = AppResult.Success(Unit)
+    val googleSignIns = mutableListOf<Pair<String, String>>()
+
     var resendResult: AppResult<Unit> = AppResult.Success(Unit)
     val resends = mutableListOf<String>()
 
@@ -51,6 +54,13 @@ class FakeAuthRepository(initial: SessionState = SessionState.SignedOut) : AuthR
         gate?.await()
         if (signInResult is AppResult.Success) session.value = SessionState.SignedIn(TEST_USER_ID, email)
         return signInResult
+    }
+
+    override suspend fun signInWithGoogle(idToken: String, rawNonce: String): AppResult<Unit> {
+        googleSignIns += idToken to rawNonce
+        gate?.await()
+        if (googleSignInResult is AppResult.Success) session.value = SessionState.SignedIn(TEST_USER_ID, TEST_EMAIL)
+        return googleSignInResult
     }
 
     override suspend fun register(registration: Registration): AppResult<RegistrationOutcome> {

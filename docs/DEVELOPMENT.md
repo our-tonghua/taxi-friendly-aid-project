@@ -114,10 +114,14 @@ add the backend coordinates yourself:
 ```properties
 SUPABASE_URL=https://your-project-ref.supabase.co
 SUPABASE_ANON_KEY=your-anon-or-publishable-key
+# Optional: the OAuth *web* client ID used for Sign in with Google
+GOOGLE_WEB_CLIENT_ID=1234567890-abc.apps.googleusercontent.com
 ```
 
-The app builds without these and shows "no service configuration" on its start
-screen. It refuses to run against a service-role or `sb_secret_` key.
+The app builds without these and shows a "not connected to the service"
+screen. It refuses to run against a service-role or `sb_secret_` key. Without
+`GOOGLE_WEB_CLIENT_ID` the Google button is hidden and email sign-in works as
+usual.
 
 **Build status.** The project builds in CI with the pinned toolchain: unit
 tests, a debug APK and Android lint all pass (first run on 2026-12-08). It was

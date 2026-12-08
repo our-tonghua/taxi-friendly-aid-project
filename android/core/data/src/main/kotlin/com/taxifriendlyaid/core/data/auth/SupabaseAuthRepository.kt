@@ -13,7 +13,9 @@ import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.auth.OtpType
 import io.github.jan.supabase.auth.OtpVerifyResult
 import io.github.jan.supabase.auth.auth
+import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.Email
+import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.auth.status.SessionStatus
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -44,6 +46,14 @@ internal class SupabaseAuthRepository @Inject constructor(private val client: Su
         auth.signInWith(Email) {
             this.email = email
             this.password = password
+        }
+    }
+
+    override suspend fun signInWithGoogle(idToken: String, rawNonce: String): AppResult<Unit> = supabaseCall {
+        auth.signInWith(IDToken) {
+            this.idToken = idToken
+            provider = Google
+            nonce = rawNonce
         }
     }
 

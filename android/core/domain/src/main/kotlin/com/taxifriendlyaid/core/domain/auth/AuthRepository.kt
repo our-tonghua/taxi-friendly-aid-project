@@ -19,6 +19,14 @@ interface AuthRepository {
     suspend fun signIn(email: String, password: String): AppResult<Unit>
 
     /**
+     * Signs in, or creates an account, with an ID token from Sign in with
+     * Google. [rawNonce] is the value whose SHA-256 hash was given to Google;
+     * Supabase checks that the token carries that hash, so a captured token
+     * cannot be replayed. New accounts start as passengers.
+     */
+    suspend fun signInWithGoogle(idToken: String, rawNonce: String): AppResult<Unit>
+
+    /**
      * Creates an account. The chosen account type is a request: the backend
      * accepts only passenger or driver, and a driver still needs verification.
      */

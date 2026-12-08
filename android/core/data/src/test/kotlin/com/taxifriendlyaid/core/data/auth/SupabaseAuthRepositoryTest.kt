@@ -59,6 +59,27 @@ class SupabaseAuthRepositoryTest {
     }
 
     @Test
+    fun `a Google ID token is exchanged for a session with its nonce`() = runTest {
+        val supabase = MockSupabase { respondJson(sessionJson()) }
+        val repository = SupabaseAuthRepository(supabase.client)
+
+        assertEquals(AppResult.Success(Unit), repository.signInWithGoogle("google-id-token", "raw-nonce"))
+
+        val request = supabase.request("POST", "/auth/v1/token")
+        assertEquals("id_token", request.url.parameters["grant_type"])
+        val body = request.bodyJson().jsonObject
+        assertEquals("google-id-token", body["id_token"]?.jsonPrimitive?.content)
+        assertEquals("google", body["provider"]?.jsonPrimitive?.content)
+        assertEquals("raw-nonce", body["nonce"]?.jsonPrimitive?.content)
+        assertEquals(
+            SessionState.SignedIn(USER_ID, USER_EMAIL),
+            repository.sessionState.first {
+                it is SessionState.SignedIn
+            },
+        )
+    }
+
+    @Test
     fun `a rejected sign-in reports the Supabase Auth error code`() = runTest {
         val supabase = MockSupabase {
             respondJson(

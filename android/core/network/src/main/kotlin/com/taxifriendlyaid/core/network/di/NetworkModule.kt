@@ -2,6 +2,7 @@ package com.taxifriendlyaid.core.network.di
 
 import android.content.Context
 import com.taxifriendlyaid.core.common.coroutines.DispatcherProvider
+import com.taxifriendlyaid.core.model.account.GoogleSignInConfig
 import com.taxifriendlyaid.core.network.BackendConfig
 import com.taxifriendlyaid.core.network.BackendHealthChecker
 import com.taxifriendlyaid.core.network.BuildConfig
@@ -30,6 +31,10 @@ object NetworkModule {
         supabaseUrl = BuildConfig.SUPABASE_URL,
         supabaseAnonKey = BuildConfig.SUPABASE_ANON_KEY,
     )
+
+    @Provides
+    fun provideGoogleSignInConfig(): GoogleSignInConfig =
+        GoogleSignInConfig(webClientId = BuildConfig.GOOGLE_WEB_CLIENT_ID.trim())
 
     /** Keeps the session's tokens encrypted with a Keystore key instead of in plain SharedPreferences. */
     @Provides
