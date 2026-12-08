@@ -10,6 +10,7 @@ after(closePool);
 
 /** Functions in `public` that a signed-in user may call. Each checks its own authorization. */
 const CLIENT_FUNCTIONS = [
+  'admin_adjust_wallet(uuid,wallet_account_kind,bigint,text,text)',
   'admin_grant_role(uuid,app_role,text)',
   'admin_list_settings()',
   'admin_review_driver(uuid,driver_verification_status,text)',
@@ -33,6 +34,8 @@ const SERVICE_ONLY_FUNCTIONS = [
   'service_bootstrap_admin(uuid)',
   'service_claim_pending_pushes(integer)',
   'service_complete_push(uuid,boolean,text[])',
+  'service_create_payment_intent(uuid,text,text,bigint,text)',
+  'service_record_payment_event(text,text,text,text,bigint,text,jsonb)',
 ];
 
 /** Predicates in `private` that RLS policies call on behalf of the signed-in user. */
@@ -41,6 +44,7 @@ const POLICY_PREDICATES = [
   'private.has_role(uuid,app_role)',
   'private.is_active(uuid)',
   'private.is_staff(uuid)',
+  'private.owns_wallet_account(uuid)',
 ];
 
 /** Direct table writes allowed to signed-in users (always further limited by RLS). */
@@ -49,6 +53,7 @@ const CLIENT_WRITES = [
   'driver_documents: INSERT (document_type, expires_on, storage_path)',
   'driver_profiles: UPDATE (license_country, license_expires_on, license_number)',
   'notifications: UPDATE (read_at)',
+  'payment_methods: DELETE',
   'profiles: UPDATE (avatar_path, full_name, locale, phone)',
   'vehicles: INSERT (category, color, make, model, model_year, registration_number, seats, vin)',
   'vehicles: UPDATE (category, color, is_active, make, model, model_year, registration_number, seats, vin)',

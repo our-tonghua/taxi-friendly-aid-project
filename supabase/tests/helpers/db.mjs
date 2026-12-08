@@ -195,3 +195,38 @@ export async function createOnlineDriver(position, options = {}) {
   await goOnline(id, position);
   return id;
 }
+
+// ── Wallet helpers ──────────────────────────────────────────────────────────
+
+/** Balance, reserved and available amounts of one of a user's wallet accounts. */
+export async function wallet(userId, kind = 'user_cash') {
+  return one(
+    'select id, balance, held, available, is_frozen from public.wallet_accounts where owner_id = $1 and kind = $2',
+    [userId, kind],
+  );
+}
+
+export const platformAccount = (kind) =>
+  one('select id, balance from public.wallet_accounts where owner_id is null and kind = $1', [kind]);
+
+/**
+ * Add money to a wallet the way production does: a payment intent, then the
+ * provider's success event, both through the service-role functions.
+ */
+export async function fundWallet(userId, amount) {
+  const reference = `pi_${randomUUID()}`;
+  return asService(async (db) => {
+    await db.query("select public.service_create_payment_intent($1, 'testpay', $2, $3, 'USD')", [userId, reference, amount]);
+    const [{ outcome }] = await db.query(
+      "select public.service_record_payment_event('testpay', $1, 'payment.succeeded', $2, $3, 'USD') as outcome",
+      [`evt_${randomUUID()}`, reference, amount],
+    );
+    assert.equal(outcome, 'applied');
+    return reference;
+  });
+}
+
+/** Asserts the ledger is internally consistent. Call at the end of money tests. */
+export async function assertLedgerConsistent() {
+  assert.deepEqual(await sql('select * from private.ledger_discrepancies()'), []);
+}
