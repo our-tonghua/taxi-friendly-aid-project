@@ -1,5 +1,7 @@
 package com.taxifriendlyaid.feature.auth.navigation
 
+import com.taxifriendlyaid.feature.auth.recovery.ForgotPasswordViewModel
+import com.taxifriendlyaid.feature.auth.recovery.ResetCodeViewModel
 import com.taxifriendlyaid.feature.auth.signin.SignInViewModel
 import com.taxifriendlyaid.feature.auth.verify.VerifyEmailViewModel
 import kotlinx.serialization.KSerializer
@@ -29,5 +31,14 @@ class AuthDestinationsTest {
             VerifyEmailDestination.serializer().propertyNames(),
             setOf(VerifyEmailViewModel.EMAIL_ARGUMENT, VerifyEmailViewModel.CODE_JUST_SENT_ARGUMENT),
         )
+    }
+
+    @Test
+    fun `password recovery reads the properties of its routes`() {
+        assertEquals(
+            ForgotPasswordDestination.serializer().propertyNames(),
+            setOf(ForgotPasswordViewModel.EMAIL_ARGUMENT),
+        )
+        assertEquals(ResetCodeDestination.serializer().propertyNames(), setOf(ResetCodeViewModel.EMAIL_ARGUMENT))
     }
 }

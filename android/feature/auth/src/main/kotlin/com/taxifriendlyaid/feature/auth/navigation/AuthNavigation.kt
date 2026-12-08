@@ -6,6 +6,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.taxifriendlyaid.feature.auth.recovery.ForgotPasswordRoute
+import com.taxifriendlyaid.feature.auth.recovery.ResetCodeRoute
 import com.taxifriendlyaid.feature.auth.register.RegisterRoute
 import com.taxifriendlyaid.feature.auth.signin.SignInRoute
 import com.taxifriendlyaid.feature.auth.verify.VerifyEmailRoute
@@ -26,6 +28,12 @@ internal data class SignInDestination(val email: String = "", val emailVerified:
 @Serializable
 internal data class VerifyEmailDestination(val email: String, val codeJustSent: Boolean = false)
 
+@Serializable
+internal data class ForgotPasswordDestination(val email: String = "")
+
+@Serializable
+internal data class ResetCodeDestination(val email: String)
+
 /**
  * Everything a signed-out person can do. The app shows this while there is no
  * session and replaces it as soon as one exists, so no screen here navigates
@@ -43,7 +51,7 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
         composable<SignInDestination> {
             SignInRoute(
                 onBack = { navController.popBackStack() },
-                onForgotPassword = null,
+                onForgotPassword = { email -> navController.navigate(ForgotPasswordDestination(email = email)) },
                 onVerifyEmail = { email -> navController.navigate(VerifyEmailDestination(email = email)) },
                 onCreateAccount = {
                     // Sign-in and registration link to each other; swap them rather than stacking.
@@ -61,6 +69,17 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
                     navController.navigate(SignInDestination(email = email)) { popUpTo<WelcomeDestination>() }
                 },
             )
+        }
+        composable<ForgotPasswordDestination> {
+            ForgotPasswordRoute(
+                onBack = { navController.popBackStack() },
+                onCodeSent = { email -> navController.navigate(ResetCodeDestination(email = email)) },
+            )
+        }
+        composable<ResetCodeDestination> {
+            // An accepted code puts the session into password recovery, and the
+            // app replaces this host with the set-new-password screen.
+            ResetCodeRoute(onBack = { navController.popBackStack() })
         }
         composable<VerifyEmailDestination> {
             VerifyEmailRoute(

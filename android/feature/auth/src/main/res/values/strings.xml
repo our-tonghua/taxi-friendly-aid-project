@@ -33,4 +33,14 @@
     <string name="feature_auth_resend_code">Send a new code</string>
     <string name="feature_auth_resend_code_in">Send a new code in %1$s</string>
     <string name="feature_auth_code_resent">We sent a new code. Use the newest one.</string>
+
+    <string name="feature_auth_forgot_password_title">Reset your password</string>
+    <string name="feature_auth_forgot_password_message">Enter the email address you signed up with. We\'ll email you a code for choosing a new password.</string>
+    <string name="feature_auth_send_code">Send code</string>
+    <string name="feature_auth_reset_code_message">If %1$s belongs to an account, we emailed it a code. Enter it to choose a new password.</string>
+    <string name="feature_auth_set_password_title">Choose a new password</string>
+    <string name="feature_auth_set_password_message">Choose a new password for %1$s.</string>
+    <string name="feature_auth_new_password">New password</string>
+    <string name="feature_auth_save_password">Save password</string>
+    <string name="feature_auth_cancel_reset">Cancel and sign out</string>
 </resources>
