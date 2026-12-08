@@ -1,8 +1,10 @@
 package com.taxifriendlyaid.core.data.di
 
 import com.taxifriendlyaid.core.data.auth.SupabaseAuthRepository
+import com.taxifriendlyaid.core.data.driver.SupabaseDriverOnboardingRepository
 import com.taxifriendlyaid.core.data.profile.SupabaseProfileRepository
 import com.taxifriendlyaid.core.domain.auth.AuthRepository
+import com.taxifriendlyaid.core.domain.driver.DriverOnboardingRepository
 import com.taxifriendlyaid.core.domain.profile.ProfileRepository
 import dagger.Binds
 import dagger.Module
