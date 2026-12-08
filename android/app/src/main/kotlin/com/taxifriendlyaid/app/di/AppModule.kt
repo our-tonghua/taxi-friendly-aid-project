@@ -6,6 +6,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import java.time.Clock
 import javax.inject.Singleton
 
 @Module
@@ -14,4 +15,8 @@ object AppModule {
     @Provides
     @Singleton
     fun provideDispatcherProvider(): DispatcherProvider = DefaultDispatcherProvider
+
+    /** Rules such as "the license must not have expired" read today's date from here, so tests can fix it. */
+    @Provides
+    fun provideClock(): Clock = Clock.systemDefaultZone()
 }
