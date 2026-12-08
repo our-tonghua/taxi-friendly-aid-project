@@ -6,6 +6,8 @@ on:
     paths: ["android/**", "scripts/lint-kotlin.sh", ".editorconfig", ".github/workflows/android.yml"]
   pull_request:
     paths: ["android/**", "scripts/lint-kotlin.sh", ".editorconfig", ".github/workflows/android.yml"]
+  # Run on demand from the Actions tab (Run workflow).
+  workflow_dispatch:
 
 permissions:
   contents: read

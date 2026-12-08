@@ -6,6 +6,8 @@ on:
     paths: ["supabase/**", "scripts/**", ".github/workflows/backend.yml"]
   pull_request:
     paths: ["supabase/**", "scripts/**", ".github/workflows/backend.yml"]
+  # Run on demand from the Actions tab (Run workflow).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,6 +35,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends postgresql-16 postgresql-16-postgis-3
+          # The harness looks for pg_ctl on PATH first: pin it to the version PostGIS was installed for.
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
 
       # Rebuilds a throwaway database from zero (shim + every migration), then
       # runs the suite with real concurrent connections. No secrets are needed.
