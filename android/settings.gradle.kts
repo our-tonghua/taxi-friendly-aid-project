@@ -28,3 +28,4 @@ rootProject.name = "taxi-friendly-aid"
 include(":core:common")
 include(":core:model")
 include(":core:designsystem")
+include(":core:datastore")
