@@ -11,6 +11,17 @@
     <string name="feature_auth_enter_verification_code">Enter verification code</string>
     <string name="feature_auth_create_account">Create account</string>
     <string name="feature_auth_no_account">New here? Create an account</string>
+    <string name="feature_auth_have_account">Already have an account? Sign in</string>
+    <string name="feature_auth_account_type_label">How will you use the app?</string>
+    <string name="feature_auth_account_type_passenger">Ride</string>
+    <string name="feature_auth_account_type_passenger_description">Book taxis and follow your trips.</string>
+    <string name="feature_auth_account_type_driver">Drive</string>
+    <string name="feature_auth_account_type_driver_description">Take ride requests after we check your license, vehicle and documents.</string>
+    <string name="feature_auth_full_name">Full name</string>
+    <string name="feature_auth_password_rule">Use at least %1$d characters</string>
+    <string name="feature_auth_password_too_long">Use a shorter password</string>
+    <string name="feature_auth_password_confirmation">Confirm password</string>
+    <string name="feature_auth_password_mismatch">The passwords don\'t match</string>
     <string name="feature_auth_email_verified">Your email address is confirmed. Sign in to continue.</string>
 
     <string name="feature_auth_verify_email_title">Confirm your email</string>

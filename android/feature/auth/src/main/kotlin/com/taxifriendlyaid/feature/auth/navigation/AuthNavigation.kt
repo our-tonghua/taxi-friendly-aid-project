@@ -6,6 +6,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.taxifriendlyaid.feature.auth.register.RegisterRoute
 import com.taxifriendlyaid.feature.auth.signin.SignInRoute
 import com.taxifriendlyaid.feature.auth.verify.VerifyEmailRoute
 import com.taxifriendlyaid.feature.auth.welcome.WelcomeScreen
@@ -13,6 +14,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 internal data object WelcomeDestination
+
+@Serializable
+internal data object RegisterDestination
 
 /** [email] pre-fills the form. [emailVerified] says the address was just confirmed. */
 @Serializable
@@ -33,7 +37,7 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
         composable<WelcomeDestination> {
             WelcomeScreen(
                 onSignIn = { navController.navigate(SignInDestination()) },
-                onCreateAccount = null,
+                onCreateAccount = { navController.navigate(RegisterDestination) },
             )
         }
         composable<SignInDestination> {
@@ -41,7 +45,21 @@ fun AuthNavHost(modifier: Modifier = Modifier, navController: NavHostController 
                 onBack = { navController.popBackStack() },
                 onForgotPassword = null,
                 onVerifyEmail = { email -> navController.navigate(VerifyEmailDestination(email = email)) },
-                onCreateAccount = null,
+                onCreateAccount = {
+                    // Sign-in and registration link to each other; swap them rather than stacking.
+                    navController.navigate(RegisterDestination) { popUpTo<WelcomeDestination>() }
+                },
+            )
+        }
+        composable<RegisterDestination> {
+            RegisterRoute(
+                onBack = { navController.popBackStack() },
+                onVerificationRequired = { email ->
+                    navController.navigate(VerifyEmailDestination(email = email, codeJustSent = true))
+                },
+                onSignIn = { email ->
+                    navController.navigate(SignInDestination(email = email)) { popUpTo<WelcomeDestination>() }
+                },
             )
         }
         composable<VerifyEmailDestination> {
