@@ -58,4 +58,25 @@
     <string name="feature_profile_choose_date">Choose a date</string>
     <string name="feature_profile_ok">OK</string>
     <string name="feature_profile_cancel">Cancel</string>
+
+    <string name="feature_profile_vehicle_change_review">You\'re approved to drive. Changing the vehicle sends your account back for review, and you can\'t take rides until it is approved again.</string>
+    <string name="feature_profile_vehicle_registration">Registration (license plate)</string>
+    <string name="feature_profile_vehicle_registration_invalid">Use 2 to 12 letters and digits, as on the plate</string>
+    <string name="feature_profile_vehicle_make">Make</string>
+    <string name="feature_profile_vehicle_model">Model</string>
+    <string name="feature_profile_vehicle_color">Color</string>
+    <string name="feature_profile_vehicle_year">Model year (optional)</string>
+    <string name="feature_profile_vehicle_year_invalid">Enter a year from %1$d to next year</string>
+    <string name="feature_profile_vehicle_vin">VIN (optional)</string>
+    <string name="feature_profile_vehicle_vin_invalid">A VIN has 11 to 17 letters and digits, without I, O or Q</string>
+    <string name="feature_profile_vehicle_seats">Passenger seats</string>
+    <string name="feature_profile_vehicle_seats_hint">Seats available to passengers, not counting the driver</string>
+    <string name="feature_profile_vehicle_seats_invalid">Enter a number from %1$d to %2$d</string>
+    <string name="feature_profile_vehicle_category">Category</string>
+    <string name="feature_profile_vehicle_category_standard">Standard</string>
+    <string name="feature_profile_vehicle_category_standard_description">Everyday rides</string>
+    <string name="feature_profile_vehicle_category_comfort">Comfort</string>
+    <string name="feature_profile_vehicle_category_comfort_description">Roomier, more comfortable rides</string>
+    <string name="feature_profile_vehicle_category_xl">XL</string>
+    <string name="feature_profile_vehicle_category_xl_description">More space for larger groups and luggage</string>
 </resources>
